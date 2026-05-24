@@ -67,6 +67,7 @@ export class ProfessorComponent implements OnInit {
           nomeGrupo: ['', Validators.required],
           atividade: this.atividadeForm.get('descricaoAtividade') as FormArray,
           quantidadeMaximaAluno: [0],
+          quantidadeAlunos:[0],
         }),
       );
     }

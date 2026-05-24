@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { SessaoGrupos } from './sessao-grupos';
+import { SessaoGruposComponent } from './sessao-grupos';
 
-describe('SessaoGrupos', () => {
-  let component: SessaoGrupos;
-  let fixture: ComponentFixture<SessaoGrupos>;
+describe('SessaoGruposComponent', () => {
+  let component: SessaoGruposComponent;
+  let fixture: ComponentFixture<SessaoGruposComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [SessaoGrupos]
+      imports: [SessaoGruposComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(SessaoGrupos);
+    fixture = TestBed.createComponent(SessaoGruposComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
