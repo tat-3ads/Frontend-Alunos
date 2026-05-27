@@ -1,0 +1,4067 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.editorconfig
+.gitignore
+angular.json
+package.json
+public/assets/Agrupa-icon.png
+public/assets/Agrupa.png
+public/favicon.ico
+README.md
+src/app/app.config.ts
+src/app/app.css
+src/app/app.html
+src/app/app.routes.ts
+src/app/app.spec.ts
+src/app/app.ts
+src/app/features/home/home.css
+src/app/features/home/home.html
+src/app/features/home/home.spec.ts
+src/app/features/home/home.ts
+src/app/features/professor/atividade-grupos/atividade-grupos.css
+src/app/features/professor/atividade-grupos/atividade-grupos.html
+src/app/features/professor/atividade-grupos/atividade-grupos.spec.ts
+src/app/features/professor/atividade-grupos/atividade-grupos.ts
+src/app/features/professor/professor.css
+src/app/features/professor/professor.html
+src/app/features/professor/professor.spec.ts
+src/app/features/professor/professor.ts
+src/app/features/professor/qrcodes/qrcodes.css
+src/app/features/professor/qrcodes/qrcodes.html
+src/app/features/professor/qrcodes/qrcodes.spec.ts
+src/app/features/professor/qrcodes/qrcodes.ts
+src/app/models/grupo-form.ts
+src/app/models/grupo-usuario.ts
+src/app/models/grupos-dto.ts
+src/app/models/posicao-usuarios-dto.ts
+src/app/models/registro-form.ts
+src/app/models/usuario-form.ts
+src/app/models/usuarios.ts
+src/app/pages/aluno/entrar-sessao/entrar-sessao.css
+src/app/pages/aluno/entrar-sessao/entrar-sessao.html
+src/app/pages/aluno/entrar-sessao/entrar-sessao.spec.ts
+src/app/pages/aluno/entrar-sessao/entrar-sessao.ts
+src/app/pages/aluno/sessao-grupos/sessao-grupos.css
+src/app/pages/aluno/sessao-grupos/sessao-grupos.html
+src/app/pages/aluno/sessao-grupos/sessao-grupos.spec.ts
+src/app/pages/aluno/sessao-grupos/sessao-grupos.ts
+src/app/pages/aluno/validar-identidade/validar-identidade.css
+src/app/pages/aluno/validar-identidade/validar-identidade.html
+src/app/pages/aluno/validar-identidade/validar-identidade.spec.ts
+src/app/pages/aluno/validar-identidade/validar-identidade.ts
+src/app/pages/sobre/sobre.css
+src/app/pages/sobre/sobre.html
+src/app/pages/sobre/sobre.spec.ts
+src/app/pages/sobre/sobre.ts
+src/app/services/atividade.service.ts
+src/app/services/config.service.ts
+src/app/services/grupo.service.ts
+src/app/services/relatorio.service.ts
+src/app/services/usuario.service.ts
+src/app/shared/header/header.css
+src/app/shared/header/header.html
+src/app/shared/header/header.spec.ts
+src/app/shared/header/header.ts
+src/app/shared/modal/modal.css
+src/app/shared/modal/modal.html
+src/app/shared/modal/modal.spec.ts
+src/app/shared/modal/modal.ts
+src/index.html
+src/main.ts
+src/styles.css
+start.js
+tsconfig.app.json
+tsconfig.json
+tsconfig.spec.json
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".editorconfig">
+# Editor configuration, see https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.ts]
+quote_type = single
+ij_typescript_use_double_quotes = false
+
+[*.md]
+max_line_length = off
+trim_trailing_whitespace = false
+</file>
+
+<file path=".gitignore">
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+
+# Node
+/node_modules
+npm-debug.log
+yarn-error.log
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.history/*
+
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+__screenshots__/
+
+# System files
+.DS_Store
+Thumbs.db
+</file>
+
+<file path="angular.json">
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "packageManager": "npm",
+    "analytics": false
+  },
+  "newProjectRoot": "projects",
+  "projects": {
+    "AGRUPA": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": "public"
+              }
+            ],
+            "styles": [
+              "src/styles.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kB",
+                  "maximumError": "1MB"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "4kB",
+                  "maximumError": "8kB"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "AGRUPA:build:production"
+            },
+            "development": {
+              "buildTarget": "AGRUPA:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test"
+        }
+      }
+    }
+  }
+}
+</file>
+
+<file path="package.json">
+{
+  "name": "agrupa",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "node start.js",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test"
+  },
+  "prettier": {
+    "printWidth": 100,
+    "singleQuote": true,
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
+  "private": true,
+  "packageManager": "npm@10.8.2",
+  "dependencies": {
+    "@angular/animations": "^21.0.8",
+    "@angular/common": "^21.0.0",
+    "@angular/compiler": "^21.0.0",
+    "@angular/core": "^21.0.0",
+    "@angular/forms": "^21.0.0",
+    "@angular/platform-browser": "^21.0.0",
+    "@angular/router": "^21.0.0",
+    "jspdf": "^4.0.0",
+    "ngx-toastr": "^20.0.5",
+    "qrcode": "^1.5.4",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.0.4",
+    "@angular/cli": "^21.0.4",
+    "@angular/compiler-cli": "^21.0.0",
+    "@types/qrcode": "^1.5.6",
+    "jsdom": "^27.1.0",
+    "typescript": "~5.9.2",
+    "vitest": "^4.0.8"
+  }
+}
+</file>
+
+<file path="README.md">
+# 🎓 AGRUPA - Sistema de Gerenciamento de Grupos
+
+Este projeto é focado em otimizar tempo, gestão de grupos e organização em sala de aula.  
+O front-end foi desenvolvido utilizando **Angular** e **Bootstrap**.
+
+---
+
+# 🚀 1. Visão Geral
+
+O **AGRUPA** visa orientar a execução da interface do sistema, facilitando a interação entre professores e alunos no processo de formação de grupos.
+
+---
+
+# 📂 2. Estrutura do Projeto
+
+A arquitetura do front-end está organizada da seguinte forma:
+
+```bash
+src/app/features
+```
+Contém os módulos de funcionalidades principais, como `home` e `professor`.
+
+```bash
+src/app/pages
+```
+Páginas independentes, incluindo a área do aluno (`entrar-sessao`, `validar-identidade`) e a página `sobre`.
+
+```bash
+src/app/services
+```
+Lógica de negócios e integração com a API.
+
+```bash
+src/app/shared
+```
+Componentes reutilizáveis como `header` e `modal`.
+
+```bash
+models
+```
+Definições de interfaces e classes de dados.
+
+---
+
+# 🛠️ 3. Pré-requisitos
+
+Antes de iniciar, certifique-se de ter instalado:
+
+- ✅ **Node.js**: Versão 20 ou superior.
+- ✅ **Angular CLI**: Instale globalmente via terminal:
+
+```bash
+npm install -g @angular/cli
+```
+
+> [!IMPORTANT]
+> É extremamente importante que você esteja conectado na mesma rede Wi-Fi que o professor/host da sessão.  
+> Caso contrário, a aplicação não funcionará corretamente.
+
+---
+
+# ⚙️ 4. Como Rodar o Projeto
+
+## 1️⃣ Instalar Dependências
+
+Navegue até a pasta raiz do projeto (`AGRUPA`) e execute:
+
+```bash
+npm install
+```
+
+---
+
+## 2️⃣ Executar o Servidor
+
+Inicie a aplicação com o comando:
+
+```bash
+npm start
+```
+
+#### ⚠️ Após o carregamento, acesso o link exibido no terminal.
+
+---
+
+## 3️⃣ Encerrar o Servidor
+
+Para parar a execução, utilize o atalho no terminal:
+
+```bash
+CTRL + C
+```
+
+---
+
+# 🗺️ 5. Estrutura de Navegação
+
+| Caminho | Descrição |
+|---|---|
+| `home` | Tela de acesso inicial do professor |
+| `professor` | Área administrativa e criação de atividades |
+| `atividade-grupos` | Gerenciamento em tempo real dos grupos |
+| `qrcodes` | Geração de QR Code ou Hash para os alunos |
+| `entrar-sessao` | Acesso do aluno via código Hash |
+| `validar-identidade` | Identificação do aluno (nome e sobrenome) |
+| `sessao-grupos` | Escolha do grupo por parte do aluno |
+
+---
+
+# ⚠️ 6. Observações Importantes
+
+### 🔗 Integração Back-end
+Se o servidor Spring Boot estiver local, verifique se as portas e endpoints da API estão corretos.
+
+---
+
+# 🧠 7. Conceitos Chave
+
+### 📦 Node.js
+Ambiente que permite rodar JavaScript fora do navegador e gerenciar scripts como o `start.js`.
+
+### 📚 Node Modules
+Pasta onde residem todas as bibliotecas de terceiros necessárias para o funcionamento do app.
+
+### 🅰️ Angular
+Framework baseado em TypeScript que organiza a interface em componentes e serviços.
+
+### 🌐 Acesso em Rede
+O script `start.js` funciona como um servidor que distribui os arquivos estáticos (`HTML`, `CSS` e `JS`) para outros dispositivos na rede.
+
+---
+
+## 🌐 Créditos
+
+Front-End desenvolvido por:  
+[Clara Joaquim](https://www.linkedin.com/in/clarajoaquim/) ✦ [Kaique Souza](https://www.linkedin.com/in/kaique-souzaa/)
+
+---
+</file>
+
+<file path="src/app/app.config.ts">
+import { ApplicationConfig } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideRouter(routes)
+  ]
+};
+</file>
+
+<file path="src/app/app.css">
+
+</file>
+
+<file path="src/app/app.html">
+<router-outlet></router-outlet>
+</file>
+
+<file path="src/app/app.routes.ts">
+import { Routes } from '@angular/router';
+import { SessaoGruposComponent } from './pages/aluno/sessao-grupos/sessao-grupos';
+import { ValidarIdentidadeComponent } from './pages/aluno/validar-identidade/validar-identidade';
+import { AtividadeGruposComponent } from './features/professor/atividade-grupos/atividade-grupos';
+
+export const routes: Routes = [
+  {
+  path: '',
+  loadComponent: () =>
+    import('./features/home/home')
+      .then(m => m.Home)
+},
+
+{
+  path: 'professor',
+  children: [
+    {
+      path: '',
+      loadComponent: () =>
+        import('./features/professor/professor')
+          .then(m => m.ProfessorComponent)
+    },
+    {
+      path: 'atividades',
+      component: AtividadeGruposComponent
+    },
+    {
+      path: 'atividades/qrcodes', 
+      loadComponent: () =>
+        import('./features/professor/qrcodes/qrcodes')
+          .then(m => m.QRCodesComponent)
+    },
+    {
+      path: 'sessao/:id',
+      component: SessaoGruposComponent
+    }
+  ]
+},
+
+  {
+    path: 'aluno',
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./pages/aluno/entrar-sessao/entrar-sessao')
+            .then(m => m.EntrarSessaoComponent)
+      },
+      {
+        path: 'validar',
+        component: ValidarIdentidadeComponent
+      },
+      {
+        path: 'grupos',
+        component: SessaoGruposComponent
+      }
+    ]
+  }, 
+  
+  {
+  path: 'sobre',
+  loadComponent: () =>
+    import('./pages/sobre/sobre')
+      .then(m => m.SobreComponent)
+}
+
+];
+</file>
+
+<file path="src/app/app.spec.ts">
+import { TestBed } from '@angular/core/testing';
+import { App } from './app';
+
+describe('App', () => {
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [App],
+    }).compileComponents();
+  });
+
+  it('should create the app', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+    expect(app).toBeTruthy();
+  });
+
+  it('should render title', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, AGRUPA');
+  });
+});
+</file>
+
+<file path="src/app/app.ts">
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [RouterOutlet],
+  templateUrl: './app.html',
+})
+export class AppComponent {}
+</file>
+
+<file path="src/app/features/home/home.css">
+.bg-ice {
+  background: linear-gradient(135deg, #e8f5e9, #e3f2fd);
+}
+
+.role-card {
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 40px;
+  min-height: 320px;
+  border: 2px solid transparent;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.role-card.professor:hover {
+  border-color: rgba(47, 128, 255, 0.35);
+  box-shadow: 0 25px 55px rgba(47, 128, 255, 0.25);
+  transform: translateY(-6px);
+}
+
+.role-card.aluno:hover {
+  border-color: rgba(0, 181, 106, 0.35);
+  box-shadow: 0 25px 55px rgba(0, 181, 106, 0.25);
+  transform: translateY(-6px);
+}
+
+.icon-box {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #fff;
+  margin-bottom: 28px;
+}
+
+.icon-box.professor {
+  background: #2f80ff;
+}
+
+.icon-box.aluno {
+  background: #00b56a;
+}
+
+.role-card h4 {
+  font-weight: 700;
+  font-size: 22px;
+  margin-bottom: 16px;
+  color: #0f172a;
+}
+
+.role-card p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #64748b;
+}
+
+.btn-professor {
+  background: #2f80ff;
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 14px;
+  font-weight: 600;
+  border: none;
+}
+
+.btn-professor:hover {
+  background: #2569d9;
+}
+
+.btn-aluno {
+  background: #00b56a;
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 14px;
+  font-weight: 600;
+  border: none;
+}
+
+.btn-aluno:hover {
+  background: #009a5a;
+}
+
+.subtitle {
+  position: relative;
+  top: -70px;
+  font-size: 17;
+}
+
+.info-link-container {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+}
+
+.info-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-size: 1.2rem;
+  color: #6b7280;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.info-link i {
+  font-size: 1.5rem;
+}
+
+.info-link:hover {
+  color: #2563eb;
+  transform: translateY(-1px);
+}
+</file>
+
+<file path="src/app/features/home/home.spec.ts">
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { Home } from './home';
+
+describe('Home', () => {
+  let component: Home;
+  let fixture: ComponentFixture<Home>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Home]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(Home);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+</file>
+
+<file path="src/app/features/home/home.ts">
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+@Component({
+  standalone: true,
+  selector: 'app-home',
+  imports: [RouterLink],             
+  templateUrl: './home.html',
+  styleUrl: './home.css',
+})
+export class Home {}
+</file>
+
+<file path="src/app/features/professor/atividade-grupos/atividade-grupos.css">
+.page-bg {
+  min-height: 100vh;
+  background: linear-gradient(180deg,
+      #eaf7f1 0%,
+      #eef9f5 45%,
+      #f3faf7 100%);
+  color: #111827;
+}
+
+.page-content {
+  padding-left: 100px !important;
+  padding-right: 100px !important;
+}
+
+.grupo-card {
+  border-radius: 12px;
+  border: 1px solid #eef1f4;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .04);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.grupo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .06);
+}
+
+.grupo-card .card-body {
+  padding: 10px;
+}
+
+.grupo-card .d-flex.align-items-center {
+  margin-top: -6px;
+}
+
+.grupo-card h5 {
+  color: #0f172a;
+}
+
+.grupo-card p {
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+.atividade-titulo {
+  margin-left: 20px;
+  font-size: 1.6rem;
+}
+
+.atividade-subtitulo {
+  margin-left: 20px;
+  font-size: 1rem;
+}
+
+.grupo-icon {
+  width: 40px;
+  height: 40px;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.grupo-card ul {
+  margin-bottom: 0;
+}
+
+.aluno-item {
+  background: #f9fafb;
+  padding: 5px 8px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.btn {
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.btn-edit {
+  padding: 6px 8px;
+}
+
+.btn-acao {
+  margin-right: 20px;
+}
+
+.btn-qrcode {
+  background: #00c27a;
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border: none;
+}
+
+.btn-qrcode:hover {
+  background: #00b06f;
+  color: #fff;
+}
+
+.modal-custom {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1050;
+}
+
+.modal-custom.ativo {
+  pointer-events: auto;
+}
+
+.modal-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 32px;
+  max-width: 420px;
+  width: 100%;
+  color: #111827;
+  opacity: 0;
+  transform: scale(.95);
+  transition: .25s ease;
+}
+
+.modal-custom.ativo .modal-card {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);
+  z-index: 1040;
+}
+
+.aluno-edit-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.custom-spinner {
+  width: 70px;
+  height: 70px;
+  border-width: 6px;
+}
+
+.err-icon {
+  font-size: 50px;
+  color: #dc3545;
+}
+</file>
+
+<file path="src/app/features/professor/atividade-grupos/atividade-grupos.html">
+<div class="page-bg">
+  <div class="container-fluid py-4 px-4 page-content">
+    <app-header title="Painel do Professor" subtitle="Gerencie seus grupos de estudo" backLink="/professor">
+    </app-header>
+
+    <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+      <div>
+        <h4 class="fw-semibold mb-1 atividade-titulo">{{ nomeAtividade }}</h4>
+        <small class="text-muted atividade-subtitulo">
+          {{ grupos.length }} grupos criados
+        </small>
+      </div>
+
+      <div class="d-flex gap-2 btn-acao">
+
+        <button class="btn btn-primary" (click)="atualizarGrupos()">
+          <i class="bi bi-arrow-clockwise"></i> Atualizar grupos
+        </button>
+
+        <button class="btn btn-danger" (click)="abrirConfirmacaoResetTodos()">
+          <i class="bi bi-trash"></i> Limpar todos
+        </button>
+
+        <button class="btn btn-primary" (click)="gerarQRCodes()">
+          <i class="bi bi-qr-code"></i> Gerar QR Codes
+        </button>
+
+        <button class="btn btn-outline-primary" (click)="exportarPDF()" *ngIf="temAlunos()">
+          <i class="bi bi-file-earmark-text"></i>
+          Exportar PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Grupos -->
+    <div class="row g-2">
+      <div class="col-lg-4 col-md-6 px-4" *ngFor="let grupo of grupos">
+        <div class="card grupo-card">
+          <div class="card-body d-flex flex-column">
+
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <div class="d-flex align-items-center gap-2">
+                <div class="grupo-icon">
+                  <i class="bi bi-people-fill"></i>
+                </div>
+                <h5 class="mb-0 fw-bold">{{ grupo.nomeGrupo }}</h5>
+              </div>
+
+              <div class="d-flex gap-1">
+                <button class="btn btn-light btn-sm" (click)="abrirEdicao(grupo)">
+                  <i class="bi bi-pencil"></i>
+                </button>
+
+                <button class="btn btn-outline-danger btn-sm" (click)="abrirConfirmacaoResetGrupo(grupo.idGrupo)">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </div>
+
+            <p class="text-muted mb-3">
+              {{ grupo.qtdeUsuarios }} / {{ grupo.qtdePessoas }} pessoas
+            </p>
+
+            <ul class="list-unstyled flex-grow-1 mb-3">
+              <li *ngFor="let aluno of grupo.usuarios">
+                <i class="bi bi-person"></i> {{ aluno.nomeUsuario }}
+              </li>
+
+              <li *ngIf="grupo.usuarios.length === 0" class="text-muted">
+                Nenhum aluno ainda
+              </li>
+            </ul>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Editar -->
+    <div class="modal-custom" [class.ativo]="modalAberto">
+      <div class="modal-card">
+        <h5 class="fw-bold mb-3">Editar Nome do Grupo</h5>
+        <div class="mb-3">
+          <label class="form-label">Novo nome</label>
+          <input type="text" class="form-control" [(ngModel)]="grupoSelecionado.nomeGrupo"
+            (keyup.enter)="salvarGrupo()" />
+        </div>
+        <div class="d-flex justify-content-end gap-2">
+          <button class="btn btn-outline-secondary" (click)="fecharModal()">Cancelar</button>
+          <button class="btn btn-primary" (click)="salvarGrupo()">Salvar Alteração</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Reset Todos -->
+    <div class="modal-custom" [class.ativo]="ModalResetTodos">
+      <div class="modal-card text-center">
+        <h4 class="fw-bold">Limpar todos os grupos?</h4>
+        <p class="text-muted">Essa ação remove todos os alunos dos grupos.</p>
+        <div class="d-flex gap-2 justify-content-center mt-3">
+          <button class="btn btn-outline-secondary" (click)="ModalResetTodos = false">Cancelar</button>
+          <button class="btn btn-danger" (click)="confirmarResetTodos()">Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Reset Grupo -->
+    <div class="modal-custom" [class.ativo]="ModalResetGrupo">
+      <div class="modal-card text-center">
+        <h4 class="fw-bold">Limpar este grupo?</h4>
+        <p class="text-muted">Os alunos serão removidos deste grupo.</p>
+        <div class="d-flex gap-2 justify-content-center mt-3">
+          <button class="btn btn-outline-secondary" (click)="ModalResetGrupo = false">Cancelar</button>
+          <button class="btn btn-danger" (click)="confirmarResetGrupo()">Confirmar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de Loading -->
+    <div class="modal-custom" [class.ativo]="ModalSucesso">
+      <div class="modal-card text-center">
+
+        <div class="spinner-border text-danger custom-spinner mb-3" role="status">
+          <span class="visually-hidden">Carregando...</span>
+        </div>
+
+        <h4 class="fw-bold">Limpando grupos...</h4>
+
+        <p class="text-muted">
+          Aguarde enquanto atualizamos os dados
+        </p>
+
+      </div>
+    </div>
+
+    <!-- Modal Erro -->
+    <div class="modal-custom" [class.ativo]="ModalErro">
+      <div class="modal-card text-center">
+
+        <div class="err-icon mb-3">
+          <i class="bi bi-x-circle-fill"></i>
+        </div>
+
+        <h4 class="fw-bold">Erro ao limpar</h4>
+
+        <p class="text-muted">
+          Não foi possível realizar a ação.
+        </p>
+
+      </div>
+    </div>
+
+    <!-- Modal Atualizar -->
+    <div class="modal-custom" [class.ativo]="ModalAtualizar">
+      <div class="modal-card text-center">
+
+        <div class="spinner-border text-primary custom-spinner mb-3" role="status">
+          <span class="visually-hidden">Atualizando...</span>
+        </div>
+
+        <h4 class="fw-bold">Atualizando grupos...</h4>
+
+        <p class="text-muted">
+          Aguarde enquanto buscamos os dados mais recentes
+        </p>
+
+      </div>
+    </div>
+
+    <div class="modal-backdrop-custom"
+      *ngIf="modalAberto || ModalResetGrupo || ModalResetTodos || ModalSucesso || ModalErro || ModalAtualizar">
+    </div>
+
+  </div>
+</div>
+</file>
+
+<file path="src/app/features/professor/atividade-grupos/atividade-grupos.spec.ts">
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { AtividadeGruposComponent } from './atividade-grupos';
+
+describe('AtividadeGruposComponent', () => {
+  let component: AtividadeGruposComponent;
+  let fixture: ComponentFixture<AtividadeGruposComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [AtividadeGruposComponent] // standalone
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(AtividadeGruposComponent);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+</file>
+
+<file path="src/app/features/professor/atividade-grupos/atividade-grupos.ts">
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router, ActivatedRoute } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { HeaderComponent } from '../../../shared/header/header';
+import { RelatorioService } from '../../../services/relatorio.service';
+import { AtividadeService } from '../../../services/atividade.service';
+import { GrupoService } from '../../../services/grupo.service';
+import { GruposDTO } from '../../../models/grupos-dto';
+
+@Component({
+  selector: 'app-atividade-grupos',
+  standalone: true,
+  imports: [CommonModule, FormsModule, HeaderComponent],
+  templateUrl: './atividade-grupos.html',
+  styleUrls: ['./atividade-grupos.css'],
+})
+export class AtividadeGruposComponent implements OnInit {
+  atividadeHash: string = '';
+  atividadeId!: number;
+
+  grupos: GruposDTO[] = [];
+  nomeAtividade: string = '';
+
+  grupoSelecionado: any = { idGrupo: null, nomeGrupo: '' };
+
+  modalAberto = false;
+
+  ModalResetTodos = false;
+  ModalResetGrupo = false;
+  ModalSucesso = false;
+  ModalErro = false;
+  ModalAtualizar = false;
+  grupoResetId: number | null = null;
+
+  constructor(
+    private router: Router,
+    private route: ActivatedRoute,
+    private relatorioService: RelatorioService,
+    private atividadeService: AtividadeService,
+    private cdr: ChangeDetectorRef,
+    private grupoService: GrupoService,
+  ) {}
+
+  ngOnInit(): void {
+    this.carregarGrupos();
+  }
+
+  gerarQRCodes() {
+    if (!this.atividadeHash) {
+      alert('Erro: Hash não encontrado.');
+      return;
+    }
+
+    const url = this.router.serializeUrl(
+      this.router.createUrlTree(['/professor/atividades/qrcodes'], {
+        queryParams: { hash: this.atividadeHash },
+      }),
+    );
+
+    window.open(url, '_blank');
+  }
+
+  abrirEdicao(grupo: any) {
+    this.grupoSelecionado = { ...grupo };
+    this.modalAberto = true;
+  }
+
+  salvarGrupo() {
+    const id = this.grupoSelecionado.idGrupo;
+    const nome = this.grupoSelecionado.nomeGrupo;
+
+    if (!nome || nome.trim() === '') return;
+
+    this.atividadeService.alterarNomeGrupo(id, nome).subscribe({
+      next: () => {
+        this.fecharModal();
+        this.carregarGrupos();
+      },
+      error: (err) => {
+        console.error('Erro ao editar grupo:', err);
+        alert('Erro ao editar o grupo.');
+      },
+    });
+  }
+
+  fecharModal() {
+    this.modalAberto = false;
+  }
+
+  temAlunos(): boolean {
+    return (
+      this.grupos.length > 0 &&
+      this.grupos.every((grupo) => grupo.qtdeUsuarios === grupo.qtdePessoas)
+    );
+  }
+
+  exportarPDF() {
+    if (!this.atividadeId) {
+      alert('Erro: ID da atividade não carregado.');
+      return;
+    }
+
+    const idNumerico = Number(String(this.atividadeId).replace(/\D/g, ''));
+
+    this.relatorioService.downloadPdf(idNumerico).subscribe({
+      next: (blob) => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `relatorio-agrupa-${idNumerico}.pdf`;
+        a.click();
+        window.URL.revokeObjectURL(url);
+      },
+      error: (err) => console.error('Erro ao gerar PDF:', err),
+    });
+  }
+
+  carregarGrupos() {
+    this.grupoService.listarTodosGrupos().subscribe({
+      next: (dados) => {
+        this.grupos = dados.map((g: any) => {
+          const usuariosValidos = (g.usuarios || []).filter(
+            (u: any) => u && u.nomeUsuario && u.nomeUsuario.trim() !== '',
+          );
+
+          return {
+            ...g,
+            usuarios: usuariosValidos,
+            qtdeUsuarios: usuariosValidos.length,
+          };
+        });
+
+        if (dados.length > 0) {
+          this.nomeAtividade = dados[0].nomeAtividade;
+          this.atividadeHash = dados[0].hash;
+          this.atividadeId = dados[0].idAtividade;
+        }
+
+        this.cdr.detectChanges();
+      },
+      error: (err) => console.error('Erro ao carregar grupos:', err),
+    });
+  }
+
+  abrirConfirmacaoResetTodos() {
+    this.ModalResetTodos = true;
+  }
+
+  confirmarResetTodos() {
+    this.ModalResetTodos = false;
+
+    this.ModalSucesso = true;
+    this.ModalErro = false;
+
+    this.grupoService.resetarTodosGrupos().subscribe({
+      next: () => {},
+      error: () => {},
+    });
+
+    setTimeout(() => {
+      window.location.reload();
+    }, 2500);
+  }
+
+  abrirConfirmacaoResetGrupo(idGrupo: number) {
+    this.grupoResetId = idGrupo;
+    this.ModalResetGrupo = true;
+  }
+
+  confirmarResetGrupo() {
+    if (!this.grupoResetId) return;
+
+    this.ModalResetGrupo = false;
+
+    this.ModalSucesso = true;
+    this.ModalErro = false;
+
+    this.grupoService.resetarGrupo(this.grupoResetId).subscribe({
+      next: () => {},
+      error: () => {},
+    });
+
+    this.grupoResetId = null;
+
+    setTimeout(() => {
+      window.location.reload();
+    }, 2500);
+  }
+
+  atualizarGrupos() {
+    this.ModalAtualizar = true;
+
+    setTimeout(() => {
+      window.location.reload();
+    }, 1500);
+  }
+}
+</file>
+
+<file path="src/app/features/professor/professor.css">
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #eef4fd;
+}
+
+.card {
+  border-radius: 12px;
+}
+
+.btn-primary {
+  background-color: #3b82f6;
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: #2563eb;
+}
+
+.bg-ice {
+  background-color: #eef4fd;
+}
+
+.calculo-card {
+  background: #f8fafc;
+  border-radius: 14px;
+}
+
+.calculo-card p {
+  font-size: 14px;
+}
+
+.calculo-card .badge {
+  border-radius: 40px;
+  font-weight: 500;
+}
+
+.calculo-card {
+  background: #eef4fc;
+  border: 2px solid #bdd4e9;
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+
+.calculo-icon {
+  width: 40px;
+  height: 40px;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.calculo-box {
+  background: #ffffff;
+  border: 1px solid #cfe3ff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-top: 10px;
+}
+
+.calculo-box ul {
+  padding-left: 18px;
+}
+
+.calculo-box li {
+  font-size: 14px;
+  color: #374151;
+}
+
+.nome-grupos {
+  margin-top: 1rem;
+}
+
+.fade-slide {
+  animation: fadeSlide 0.35s ease-out;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.toast {
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+</file>
+
+<file path="src/app/features/professor/qrcodes/qrcodes.css">
+.page-bg {
+  background: linear-gradient(135deg, #e8f5e9, #e3f2fd);
+  min-height: 100vh;
+}
+
+.qr-wrapper {
+  background: linear-gradient(135deg, #e8f5ff, #eafff6);
+  padding: 24px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.qr-wrapper img {
+  background: #fff;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.grupo-item {
+  background: #f9fafb;
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.avatars {
+  display: flex;
+  gap: 6px;
+}
+
+.session-code {
+  font-size: 0.9rem;
+  color: #495057;
+}
+
+.session-code .code {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #e8f5e9;
+  color: #00c27a;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.btn-copy-session {
+  background-color: #00c27a;
+  color: #fff;
+  border: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-copy-session:hover {
+  background-color: #00b06f;
+}
+
+.btn-acao-principal {
+  border-radius: 10px;
+  font-weight: 500;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all .2s ease;
+}
+</file>
+
+<file path="src/app/features/professor/qrcodes/qrcodes.html">
+<div class="page-bg">
+  <div class="container py-4">
+    <app-header title="QR Code - Atividade TAT" subtitle="Compartilhe o QR Code ou link com os alunos"></app-header>
+
+    <div class="row justify-content-center mt-4">
+      <div class="col-lg-12">
+        <div class="card shadow-sm text-center p-4">
+          <h5 class="fw-bold mb-2">QR Code da Sessão</h5>
+          <p class="text-muted mb-4">Escaneie o QR Code para acessar a sessão</p>
+
+          <div class="qr-wrapper mb-2" *ngIf="qrCodeDataUrl">
+            <img [src]="qrCodeDataUrl" alt="QR Code da Sessão" class="img-fluid" />
+          </div>
+
+          <div class="session-code mt-2 mb-3" *ngIf="sessionCode">
+            Código da sessão: <span class="code">{{ sessionCode }}</span>
+          </div>
+
+          <p class="text-muted small" *ngIf="!qrCodeDataUrl">Gerando QR Code...</p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</file>
+
+<file path="src/app/features/professor/qrcodes/qrcodes.spec.ts">
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { Qrcodes } from './qrcodes';
+
+describe('Qrcodes', () => {
+  let component: Qrcodes;
+  let fixture: ComponentFixture<Qrcodes>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Qrcodes]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(Qrcodes);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+</file>
+
+<file path="src/app/features/professor/qrcodes/qrcodes.ts">
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute } from '@angular/router';
+import { HeaderComponent } from '../../../shared/header/header';
+
+@Component({
+  selector: 'app-qrcodes',
+  standalone: true,
+  imports: [CommonModule, HeaderComponent],
+  templateUrl: './qrcodes.html',
+  styleUrls: ['./qrcodes.css'],
+})
+export class QRCodesComponent implements OnInit {
+  sessionCode = '';
+  qrCodeDataUrl: string | null = null;
+
+  constructor(private route: ActivatedRoute) {}
+
+  ngOnInit(): void {
+    this.sessionCode = this.route.snapshot.queryParamMap.get('hash') || '';
+
+    if (this.sessionCode) {
+      this.gerarQRCode();
+    }
+  }
+
+  gerarQRCode() {
+    const domain = window.location.origin;
+    const linkAluno = `${domain}/aluno/validar?hash=${this.sessionCode}`;
+
+    this.qrCodeDataUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(linkAluno)}`;
+  }
+
+  copiarLink() {
+    const link = `${window.location.origin}/aluno/validar?hash=${this.sessionCode}`;
+
+    navigator.clipboard.writeText(link).then(() => {
+      alert('Link da sessão copiado!');
+    });
+  }
+}
+</file>
+
+<file path="src/app/models/grupo-form.ts">
+interface GrupoForm {
+  nomeGrupo: string;
+  quantidadeMaximaAluno: number;
+  quantidadeAlunos: number;
+}
+</file>
+
+<file path="src/app/models/grupo-usuario.ts">
+export interface GrupoUsuario {
+  idUsuario: number,
+  idGrupo: number,
+  posicao: number
+}
+</file>
+
+<file path="src/app/models/grupos-dto.ts">
+import { PosicaoUsuariosDTO } from "./posicao-usuarios-dto";
+
+export interface GruposDTO {
+    idGrupo: number;
+    usuarios: PosicaoUsuariosDTO[];
+    nomeGrupo: string;
+    qtdeUsuarios: number;
+    qtdePessoas: number;
+    hash: string;
+    nomeAtividade: string;
+    idAtividade: number;
+}
+</file>
+
+<file path="src/app/models/posicao-usuarios-dto.ts">
+export interface PosicaoUsuariosDTO {
+    posicao: number;
+    nomeUsuario: string;
+}
+</file>
+
+<file path="src/app/models/registro-form.ts">
+export interface RegistroForm {
+  descricaoAtividade: string;
+  quantidadeTotalAlunosSala: number;
+  grupoForm: GrupoForm[];
+}
+</file>
+
+<file path="src/app/models/usuario-form.ts">
+export interface UsuarioForm {
+  nome: string,
+  sobrenome: string,
+  hash: string
+}
+</file>
+
+<file path="src/app/models/usuarios.ts">
+export interface UsuarioLogado {
+  idUsuario: number;
+  nomeUsuario: string;
+}
+</file>
+
+<file path="src/app/pages/aluno/entrar-sessao/entrar-sessao.css">
+.page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e8f5e9, #e3f2fd);
+  padding: 32px 24px;
+}
+
+.page-content {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+
+.card {
+  width: 100%;
+  max-width: 700px;
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  margin-bottom: 24px;
+  color: #555;
+}
+
+label {
+  font-weight: 500;
+}
+
+input {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.helper {
+  display: block;
+  margin: 8px 0 20px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.helper.error {
+  color: #dc2626;
+}
+
+.btn-confirm {
+  width: 100%;
+  padding: 7px;
+  border-radius: 10px;
+  border: none;
+  background: #00b56a;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-confirm:hover:not(:disabled) {
+  background: #00a868;
+}
+
+.btn-confirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+</file>
+
+<file path="src/app/pages/aluno/entrar-sessao/entrar-sessao.html">
+<app-header title="Entrar em um Grupo" subtitle="Junte-se ao seu grupo de estudo" backLink="/"></app-header>
+
+<div class="page aluno-tema">
+  <div class="page-content">
+    <div class="card">
+
+      <h2>Encontrar Sessão</h2>
+      <p class="subtitle">Informe o código da sessão</p>
+
+      <label for="session">Código da Sessão</label>
+      <input id="session" type="text" placeholder="Cole o código da sessão" [(ngModel)]="sessionId" />
+
+      <small *ngIf="error" class="helper error">
+        Código inválido ou não informado
+      </small>
+
+      <button class="btn-confirm" (click)="entrar()" [disabled]="!sessionId || !sessionId.trim()">
+        Buscar Sessão
+      </button>
+
+    </div>
+  </div>
+</div>
+</file>
+
+<file path="src/app/pages/aluno/entrar-sessao/entrar-sessao.ts">
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { HeaderComponent } from '../../../shared/header/header';
+
+@Component({
+  selector: 'app-entrar-sessao',
+  standalone: true,
+  imports: [CommonModule, FormsModule, HeaderComponent],
+  templateUrl: './entrar-sessao.html',
+  styleUrls: ['./entrar-sessao.css']
+})
+export class EntrarSessaoComponent {
+  sessionId = '';
+  error = false;
+
+  
+  constructor(private router: Router) { }
+
+
+  entrar(): void {
+    if (!this.sessionId.trim()) {
+      this.error = true;
+      return;
+    }
+
+    this.error = false;
+
+    this.router.navigate(['/aluno/validar'], {
+      queryParams: { hash: this.sessionId }
+    });
+  }
+}
+</file>
+
+<file path="src/app/pages/aluno/sessao-grupos/sessao-grupos.css">
+.page-bg {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #eaf7f1 0%, #eef9f5 45%, #f3faf7 100%);
+  color: #111827;
+}
+
+.page-content {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+
+@media (min-width: 992px) {
+  .page-content {
+    padding-left: 100px !important;
+    padding-right: 100px !important;
+  }
+}
+
+.atividade-titulo {
+  margin-left: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.atividade-subtitulo {
+  margin-left: 0;
+  font-size: 0.95rem;
+}
+
+@media (min-width: 768px) {
+  .atividade-titulo { margin-left: 20px; font-size: 1.6rem; }
+  .atividade-subtitulo { margin-left: 20px; font-size: 1rem; }
+}
+
+.grupo-card {
+  border-radius: 12px;
+  border: 1px solid #eef1f4;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .04);
+  transition: transform .2s ease, box-shadow .2s ease;
+  cursor: pointer;
+  height: 100%;
+}
+
+.grupo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .06);
+}
+
+.grupo-card .card-body {
+  padding: 16px;
+}
+
+.grupo-icon {
+  width: 40px;
+  height: 40px;
+  background: #10b981;
+  color: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.aluno-item {
+  background: #f9fafb;
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.btn {
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.btn-primary-action {
+  background-color: #00b56a;
+  border: none;
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 10px 20px;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary-action:hover {
+  background-color: #00a868;
+  color: #fff;
+}
+
+.btn-primary-action:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.modal-custom {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1050;
+  padding: 16px;
+}
+
+.modal-custom.ativo {
+  pointer-events: auto;
+}
+
+.modal-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 24px;
+  max-width: 420px;
+  width: 100%;
+  color: #111827;
+  opacity: 0;
+  transform: scale(.95);
+  transition: .25s ease;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+@media (min-width: 768px) {
+  .modal-card { padding: 32px; }
+}
+
+.modal-custom.ativo .modal-card {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .45);
+  z-index: 1040;
+}
+
+.custom-spinner {
+  width: 70px;
+  height: 70px;
+  border-width: 6px;
+}
+
+.modal-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 24px;
+  max-width: 420px;
+  width: 100%;
+  color: #111827;
+  opacity: 0;
+  transform: scale(.9) translateY(10px);
+  transition: all .25s ease;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.modal-custom.ativo .modal-card {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.err-icon {
+  font-size: 50px;
+  color: #dc3545;
+}
+</file>
+
+<file path="src/app/pages/aluno/sessao-grupos/sessao-grupos.ts">
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { HeaderComponent } from '../../../shared/header/header';
+import { GrupoService } from '../../../services/grupo.service';
+import { GruposDTO } from '../../../models/grupos-dto';
+import { GrupoUsuario } from '../../../models/grupo-usuario';
+
+@Component({
+  selector: 'app-sessao-grupos',
+  standalone: true,
+  templateUrl: './sessao-grupos.html',
+  styleUrls: ['./sessao-grupos.css'],
+  imports: [CommonModule, FormsModule, RouterModule, HeaderComponent],
+})
+export class SessaoGruposComponent implements OnInit {
+  usuario: GrupoUsuario | null = null;
+
+  grupos: GruposDTO[] = [];
+
+  grupoSelecionadoId: number | null = null;
+  nomeGrupoSelecionado = '';
+  nomeAtividade = '';
+
+  ModalConfirmacao = false;
+  ModalSucesso = false;
+  ModalErro = false;
+
+  constructor(
+    private router: Router,
+    private grupoService: GrupoService,
+    private cdr: ChangeDetectorRef,
+  ) {}
+
+  ngOnInit() {
+    const usuarioSalvo = localStorage.getItem('usuario');
+
+    if (usuarioSalvo) {
+      this.usuario = JSON.parse(usuarioSalvo);
+    }
+
+    setTimeout(() => {
+      this.carregarGrupos();
+    });
+  }
+
+  carregarGrupos() {
+    this.grupoService.listarTodosGrupos().subscribe({
+      next: (dados) => {
+        this.grupos = dados.map((g: any) => {
+          const usuariosValidos = (g.usuarios || []).filter(
+            (u: any) => u && u.nomeUsuario && u.nomeUsuario.trim() !== '',
+          );
+
+          return {
+            ...g,
+            usuarios: usuariosValidos,
+            qtdeUsuarios: usuariosValidos.length,
+          };
+        });
+
+        if (dados.length > 0) {
+          this.nomeAtividade = dados[0].nomeAtividade;
+        }
+
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error(err);
+      },
+    });
+  }
+
+  abrirConfirmacao(grupo: GruposDTO) {
+    this.grupoSelecionadoId = grupo.idGrupo;
+    this.nomeGrupoSelecionado = grupo.nomeGrupo;
+    this.ModalConfirmacao = true;
+  }
+
+  confirmarGrupo() {
+    if (!this.grupoSelecionadoId || !this.usuario) return;
+
+    const grupoAtual = this.grupos.find((g) => g.idGrupo === this.grupoSelecionadoId);
+    const proximaPosicao = grupoAtual ? grupoAtual.usuarios.length + 1 : 1;
+
+    const dados = {
+      idUsuario: this.usuario.idUsuario,
+      idGrupo: this.grupoSelecionadoId,
+      posicao: proximaPosicao,
+    };
+
+    this.ModalConfirmacao = false;
+
+    this.grupoService.entrarGrupo(dados).subscribe({
+      next: () => {
+        this.ModalSucesso = true;
+
+        this.cdr.detectChanges();
+
+        setTimeout(() => {
+          window.location.reload();
+        }, 2500);
+      },
+      error: () => {
+        this.ModalErro = true;
+
+        this.cdr.detectChanges();
+
+        setTimeout(() => {
+          window.location.reload();
+        }, 2500);
+      },
+    });
+  }
+}
+</file>
+
+<file path="src/app/pages/aluno/validar-identidade/validar-identidade.css">
+.page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e8f5e9, #e3f2fd);
+  padding: 32px 24px;
+}
+
+.page-content {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.card {
+  width: 100%;
+  max-width: 700px;
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  height: auto;
+  min-height: unset;
+}
+
+.card h2 {
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  margin-bottom: 24px;
+  color: #555;
+}
+
+label {
+  font-weight: 500;
+}
+
+input {
+  width: 100%;
+  padding: 5px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+.helper {
+  display: block;
+  margin: 8px 0 20px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+button {
+  width: 100%;
+  padding: 7px;
+  border-radius: 10px;
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.success-modal {
+  border-radius: 20px;
+  border: none;
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #00c27a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  font-size: 36px;
+  color: #ffffff;
+}
+
+
+
+.btn-confirm {
+  background-color: #00b56a;
+  border-color: #00b56a;
+}
+
+.btn-confirm:hover {
+  background-color: #00a868;
+}
+
+.err-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #c20000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  font-size: 36px;
+  color: #ffffff;
+}
+
+.btn-err {
+  background-color: #b50000;
+  border-color: #b50000;
+}
+
+.btn-err:hover {
+  background-color: #5f0b0b;
+}
+
+.modal-custom {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 1050;
+}
+
+.modal-custom.ativo {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 420px;
+  text-align: center;
+  transform: scale(0.9);
+  transition: transform 0.3s ease;
+}
+
+.modal-custom.ativo .modal-card {
+  transform: scale(1);
+}
+
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1040;
+  animation: fadeBg 0.3s ease forwards;
+}
+
+@keyframes fadeBg {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.success-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #5ec555;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.success-icon i {
+  font-size: 44px;
+  color: #fff;
+}
+</file>
+
+<file path="src/app/pages/aluno/validar-identidade/validar-identidade.html">
+<app-header title="Entrar em um Grupo" subtitle="Junte-se ao seu grupo de estudo" backLink="/">
+</app-header>
+
+<div class="page aluno">
+  <div class="page-content">
+    <div class="card">
+      <h3>Informe seu nome para acessar a atividade</h3>
+
+      <form>
+
+        <label for="name">Nome</label>
+        <input id="name" type="text" placeholder="Digite seu nome" [(ngModel)]="nome" name="nome" required />
+
+        <label for="sobrenome">Sobrenome</label>
+        <input id="sobrenome" type="text" placeholder="Digite seu sobrenome" [(ngModel)]="sobrenome" name="sobrenome"
+          required />
+
+        <small class="helper">
+          É necessário informar o nome e sobrenome
+        </small>
+
+        <button type="button" class="btn-confirm" (click)="validarNome()" [disabled]="!nome || !sobrenome">
+          Validar Nome
+        </button>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Sucesso -->
+<div class="modal-custom" [class.ativo]="mostrarModalSucesso">
+  <div class="modal-card">
+    <div class="success-icon mb-4">
+      <i class="bi bi-check-circle-fill"></i>
+    </div>
+
+    <h4 class="fw-bold mb-2">Bem-vindo, {{ nome }}!</h4>
+
+    <p class="text-muted mb-4">
+      Validação realizada com sucesso.
+    </p>
+
+    <button class="btn-confirm" (click)="irParaGrupos()">
+      Continuar
+    </button>
+  </div>
+</div>
+
+<!-- Modal Erro -->
+<div class="modal-custom" [class.ativo]="mostrarModalErro">
+  <div class="modal-card">
+    <div class="err-icon mb-4">
+      <i class="bi bi-x-circle-fill"></i>
+    </div>
+
+    <h4 class="fw-bold mb-2">Erro!</h4>
+
+    <p class="text-muted mb-4">
+      Já existe aluno cadastrado com esse nome.
+    </p>
+
+    <button class="btn-err" (click)="mostrarModalErro = false">
+      Continuar
+    </button>
+  </div>
+</div>
+
+<!-- Backdrop -->
+<div class="modal-backdrop-custom" *ngIf="mostrarModalSucesso || mostrarModalErro">
+</div>
+</file>
+
+<file path="src/app/pages/aluno/validar-identidade/validar-identidade.spec.ts">
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { ValidarIdentidade } from './validar-identidade';
+
+describe('ValidarIdentidade', () => {
+  let component: ValidarIdentidade;
+  let fixture: ComponentFixture<ValidarIdentidade>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ValidarIdentidade]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(ValidarIdentidade);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+</file>
+
+<file path="src/app/pages/aluno/validar-identidade/validar-identidade.ts">
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { HeaderComponent } from '../../../shared/header/header';
+import { UsuarioService } from '../../../services/usuario.service';
+
+@Component({
+  selector: 'app-validar-identidade',
+  standalone: true,
+  imports: [CommonModule, FormsModule, HeaderComponent],
+  templateUrl: './validar-identidade.html',
+  styleUrl: './validar-identidade.css',
+})
+export class ValidarIdentidadeComponent implements OnInit {
+  nome = '';
+  sobrenome = '';
+  mostrarModalSucesso = false;
+  mostrarModalErro = false;
+  hash: string | null = null;
+
+  constructor(
+    private router: Router,
+    private route: ActivatedRoute,
+    private usuarioService: UsuarioService,
+    private cdr: ChangeDetectorRef,
+  ) {}
+
+  ngOnInit() {
+    this.hash = this.route.snapshot.queryParamMap.get('hash');
+    console.log('Hash recebido:', this.hash);
+  }
+
+  validarNome() {
+    if (!this.nome || !this.sobrenome || !this.hash) {
+      return;
+    }
+
+    const dados = {
+      nome: this.nome,
+      sobrenome: this.sobrenome,
+      hash: this.hash,
+    };
+
+    this.usuarioService.cadastrar(dados).subscribe({
+      next: (usuario: any) => {
+        console.log('Usuário criado:', usuario);
+
+        localStorage.setItem('usuario', JSON.stringify(usuario));
+
+        this.mostrarModalSucesso = true;
+        this.cdr.detectChanges();
+      },
+      error: (erro) => {
+        console.error('Erro ao cadastrar:', erro);
+
+        this.mostrarModalErro = true;
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  irParaGrupos() {
+    this.mostrarModalSucesso = false;
+    this.router.navigate(['/aluno/grupos']);
+  }
+}
+</file>
+
+<file path="src/app/pages/sobre/sobre.css">
+.sobre-card {
+  border-radius: 12px;
+  border: 1px solid #eef1f4;
+  background: #fff;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.04);
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tech-item {
+  background: #f1f5f9;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #334155;
+}
+
+.dev-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f9fafb;
+  padding: 12px 16px;
+  border-radius: 10px;
+}
+
+.dev-avatar {
+  width: 42px;
+  height: 42px;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dev-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.dev-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.dev-links a {
+  color: #6b7280;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+.dev-links a:hover {
+  color: #2563eb;
+}
+
+.dev-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+  transition: 0.5s;
+}
+</file>
+
+<file path="src/app/pages/sobre/sobre.html">
+<div class="page-bg">
+  <div class="container-fluid py-4">
+
+    <app-header title="Sobre o AGRUPA" subtitle="Conheça a proposta do projeto" backLink="/"></app-header>
+
+    <div class="row justify-content-center mt-4">
+      <div class="col-12 col-xl-10">
+
+        <div class="card sobre-card">
+
+          <!-- Sobre -->
+          <div class="section">
+            <h5 class="section-title">
+              <i class="bi bi-info-circle"></i>
+              Sobre o projeto
+            </h5>
+
+            <p>
+              O <strong>AGRUPA</strong> nasceu com o intuito de ser uma aplicação base para ser automatizada e utilizada
+              em projetos da disciplina de Tópicos Avançados em Tecnologia, com o objetivo de facilitar a criação e
+              organização de grupos de forma prática e rápida.
+            </p>
+
+            <p>
+              Professores podem criar atividades, definir grupos e compartilhar o acesso com alunos através de QR Code
+              ou código de sessão, tornando o processo mais dinâmico.
+            </p>
+
+            <p>
+              O objetivo é reduzir o tempo gasto com organização manual e melhorar a experiência em sala de aula.
+            </p>
+          </div>
+
+          <hr />
+
+          <!-- Tecnologias -->
+          <div class="section">
+            <h5 class="section-title">
+              <i class="bi bi-cpu"></i>
+              Tecnologias
+            </h5>
+
+            <div class="tech-list">
+              <div class="tech-item">Angular</div>
+              <div class="tech-item">TypeScript</div>
+              <div class="tech-item">Bootstrap</div>
+              <div class="tech-item">Java Spring Boot</div>
+            </div>
+          </div>
+
+          <hr />
+
+          <!-- Licença -->
+          <div class="section">
+            <h5 class="section-title">
+              <i class="bi bi-shield-check"></i>
+              Licença
+            </h5>
+
+            <p>
+              O <strong>AGRUPA</strong> é um software livre distribuído sob a licença
+              <strong>GNU General Public License v3 (GPLv3)</strong>.
+            </p>
+
+            <p>
+              Isso significa que qualquer pessoa pode utilizar, estudar, modificar e
+              compartilhar o sistema, inclusive para fins comerciais, desde que qualquer
+              versão derivada também mantenha o código aberto sob a mesma licença.
+            </p>
+
+            <p>
+              Essa abordagem garante transparência, colaboração e evolução contínua do projeto.
+            </p>
+
+            <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" class="btn-license">
+              Ler licença completa
+            </a>
+          </div>
+
+          <hr />
+
+          <!-- Desenvolvedores -->
+          <div class="section">
+            <h5 class="section-title">
+              <i class="bi bi-code-slash"></i>
+              Desenvolvedores
+            </h5>
+
+            <div class="row g-3">
+
+              <div class="col-md-6">
+                <div class="dev-card">
+                  <div class="dev-avatar"><i class="bi bi-person"></i></div>
+                  <div class="dev-info">
+                    <strong>Clara Joaquim</strong>
+                    <div class="text-muted small">Desenvolvedora Front-end</div>
+                    <div class="dev-links">
+                      <a href="https://github.com/ClaraJoaquim" target="_blank"><i class="bi bi-github"></i></a>
+                      <a href="https://www.linkedin.com/in/clarajoaquim/" target="_blank"><i
+                          class="bi bi-linkedin"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="dev-card">
+                  <div class="dev-avatar"><i class="bi bi-person"></i></div>
+                  <div class="dev-info">
+                    <strong>Gabriela Cunha</strong>
+                    <div class="text-muted small">Desenvolvedora Back-end</div>
+                    <div class="dev-links">
+                      <a href="https://github.com/gvcunhadev" target="_blank"><i class="bi bi-github"></i></a>
+                      <a href="https://www.linkedin.com/in/gabriela-viana-cunha/" target="_blank"><i
+                          class="bi bi-linkedin"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="dev-card">
+                  <div class="dev-avatar"><i class="bi bi-person"></i></div>
+                  <div class="dev-info">
+                    <strong>Kaique Souza</strong>
+                    <div class="text-muted small">Desenvolvedor Front-end</div>
+                    <div class="dev-links">
+                      <a href="https://github.com/SouzaKaique" target="_blank"><i class="bi bi-github"></i></a>
+                      <a href="https://www.linkedin.com/in/kaique-souzaa/" target="_blank"><i
+                          class="bi bi-linkedin"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="dev-card">
+                  <div class="dev-avatar"><i class="bi bi-person"></i></div>
+                  <div class="dev-info">
+                    <strong>Nickolle Ramos</strong>
+                    <div class="text-muted small">Desenvolvedora Back-end</div>
+                    <div class="dev-links">
+                      <a href="https://github.com/Nickollektramos" target="_blank"><i class="bi bi-github"></i></a>
+                      <a href="https://www.linkedin.com/in/nickolle-ramos-32a9a2317/" target="_blank"><i
+                          class="bi bi-linkedin"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="dev-card">
+                  <div class="dev-avatar"><i class="bi bi-person"></i></div>
+                  <div class="dev-info">
+                    <strong>Sthefany Souza</strong>
+                    <div class="text-muted small">Desenvolvedora Back-end</div>
+                    <div class="dev-links">
+                      <a href="https://github.com/SthefanySouza486" target="_blank"><i class="bi bi-github"></i></a>
+                      <a href="https://www.linkedin.com/in/sthefany-souza-a247372aa/" target="_blank"><i
+                          class="bi bi-linkedin"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="dev-card">
+                  <div class="dev-avatar"><i class="bi bi-person"></i></div>
+                  <div class="dev-info">
+                    <strong>Vitória Alvim</strong>
+                    <div class="text-muted small">Desenvolvedora Back-end</div>
+                    <div class="dev-links">
+                      <a href="https://github.com/VitoriaAlvim7" target="_blank"><i class="bi bi-github"></i></a>
+                      <a href="https://www.linkedin.com/in/vitoria-alvim-0830072b2/" target="_blank"><i
+                          class="bi bi-linkedin"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="dev-card">
+                  <div class="dev-avatar"><i class="bi bi-person"></i></div>
+                  <div class="dev-info">
+                    <strong>Yann Garcia</strong>
+                    <div class="text-muted small">Desenvolvedor Back-end</div>
+                    <div class="dev-links">
+                      <a href="https://github.com/YannPG" target="_blank"><i class="bi bi-github"></i></a>
+                      <a href="https://www.linkedin.com/in/yannpereiragarcia/" target="_blank"><i
+                          class="bi bi-linkedin"></i></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <hr />
+
+          <!-- Professor -->
+          <div class="section">
+            <h5 class="section-title">
+              <i class="bi bi-person-badge"></i>
+              Professor Orientador
+            </h5>
+
+            <div class="dev-card">
+              <div class="dev-avatar">
+                <i class="bi bi-person-workspace"></i>
+              </div>
+
+              <div class="dev-info">
+                <strong>Douglas Cunha</strong>
+                <div class="text-muted small">Orientador do projeto</div>
+                <div class="dev-links">
+                  <a href="https://github.com/dscunha" target="_blank"><i class="bi bi-github"></i></a>
+                  <a href="https://www.linkedin.com/in/douglas-cunha-9857993b9" target="_blank"><i
+                      class="bi bi-linkedin"></i></a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</file>
+
+<file path="src/app/pages/sobre/sobre.spec.ts">
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { Sobre } from './sobre';
+
+describe('Sobre', () => {
+  let component: Sobre;
+  let fixture: ComponentFixture<Sobre>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Sobre]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(Sobre);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+</file>
+
+<file path="src/app/pages/sobre/sobre.ts">
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { HeaderComponent } from '../../shared/header/header';
+
+@Component({
+  selector: 'app-sobre',
+  standalone: true,
+  imports: [CommonModule, HeaderComponent],
+  templateUrl: './sobre.html',
+  styleUrls: ['./sobre.css']
+})
+export class SobreComponent {}
+</file>
+
+<file path="src/app/services/config.service.ts">
+import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class ConfigService {
+  private apiUrl!: string;
+
+  loadConfig(): void {
+    const ip = window.location.hostname;
+    this.apiUrl = `http://${ip}:8080`;
+
+    console.log('API configurada:', this.apiUrl);
+  }
+
+  getApi(path: string): string {
+    if (!this.apiUrl) {
+      throw new Error('Configuração ainda não carregada!');
+    }
+    return `${this.apiUrl}/${path}`;
+  }
+}
+</file>
+
+<file path="src/app/services/grupo.service.ts">
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { GruposDTO } from '../models/grupos-dto';
+import { GrupoUsuario } from '../models/grupo-usuario';
+import { ConfigService } from './config.service';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class GrupoService {
+
+  private api!: string;
+  private api2!: string;
+
+  constructor(
+    private http: HttpClient,
+    private config: ConfigService
+  ) {
+    this.api = this.config.getApi('grupos');
+    this.api2 = this.config.getApi('grupos-usuarios');
+  }
+
+  buscarGrupo(idGrupo: number): Observable<GruposDTO> {
+    return this.http.get<GruposDTO>(`${this.api}/${idGrupo}`);
+  }
+
+  listarTodosGrupos(): Observable<GruposDTO[]> {
+    return this.http.get<GruposDTO[]>(this.api);
+  }
+
+  entrarGrupo(dados: GrupoUsuario) {
+    return this.http.post(`${this.api2}/mover`, dados);
+  }
+
+  resetarTodosGrupos() {
+  return this.http.post(`${this.api2}/reset-posicoes`, {});
+}
+
+resetarGrupo(idGrupo: number) {
+  return this.http.post(`${this.api2}/${idGrupo}/reset-posicoes`, {});
+}
+
+}
+</file>
+
+<file path="src/app/services/relatorio.service.ts">
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { ConfigService } from './config.service';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class RelatorioService {
+  private http = inject(HttpClient);
+  private config = inject(ConfigService);
+
+  private API = this.config.getApi('finalizacao');
+
+  downloadPdf(id: number): Observable<Blob> {
+    return this.http.get(`${this.API}/${id}/pdf`, {
+      responseType: 'blob'
+    });
+  }
+}
+</file>
+
+<file path="src/app/services/usuario.service.ts">
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { UsuarioForm } from '../models/usuario-form';
+import { ConfigService } from './config.service';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class UsuarioService {
+
+  private api!: string;
+
+  constructor(
+    private http: HttpClient,
+    private config: ConfigService
+  ) {
+    this.api = this.config.getApi('usuarios');
+  }
+
+  cadastrar(dados: UsuarioForm) {
+    console.log("Dados enviados:", dados);
+    return this.http.post(`${this.api}/cadastrar`, dados);
+  }
+
+}
+</file>
+
+<file path="src/app/shared/header/header.css">
+.header {
+  margin: 50px;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+
+.header-text h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.header-text p {
+  margin-top: 4px;
+  margin-bottom: 0;
+  font-size: 16px;
+  color: #6b7280;
+}
+
+
+.back-btn {
+  width: 44px;
+  height: 44px;
+
+  margin-top: 4px;
+  margin-left: -8px;
+
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 22px;
+  color: #111827;
+  text-decoration: none;
+
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover {
+  background: #f1f5f9;
+  transform: translateX(-2px);
+}
+
+.back-btn i {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.info-link-container {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+}
+
+.info-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-size: 1.2rem;
+  color: #6b7280;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.info-link i {
+  font-size: 1.5rem;
+}
+
+.info-link:hover {
+  color: #2563eb;
+  transform: translateY(-1px);
+}
+</file>
+
+<file path="src/app/shared/header/header.html">
+<div class="header">
+
+  <div class="info-link-container">
+    <a class="info-link" href="/sobre" target="_blank">
+      <i class="bi bi-question-circle"></i>
+      Saiba mais
+    </a>
+  </div>
+
+  <div class="header-text">
+    <h1>{{ title }}</h1>
+    <p *ngIf="subtitle">{{ subtitle }}</p>
+  </div>
+</div>
+</file>
+
+<file path="src/app/shared/header/header.spec.ts">
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { Header } from './header';
+
+describe('Header', () => {
+  let component: Header;
+  let fixture: ComponentFixture<Header>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Header]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(Header);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+</file>
+
+<file path="src/app/shared/header/header.ts">
+import { Component, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+
+@Component({
+  selector: 'app-header',
+  standalone: true,
+  imports: [CommonModule, RouterModule],
+  templateUrl: './header.html',
+  styleUrl: './header.css',
+})
+export class HeaderComponent {
+  @Input() title = '';
+  @Input() subtitle = '';
+  @Input() backLink: string | null = null;
+}
+</file>
+
+<file path="src/app/shared/modal/modal.css">
+.modal-custom {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1050;
+}
+
+.modal-custom.ativo {
+  pointer-events: auto;
+}
+
+.modal-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.3s ease;
+}
+
+.modal-custom.ativo .modal-card {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+.modal-backdrop-custom {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1040;
+  animation: fadeBg 0.5s ease forwards;
+}
+
+@keyframes fadeBg {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.success-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.success-icon i {
+  font-size: 44px;
+  color: #fff;
+}
+
+
+.modal-btn {
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-weight: 600;
+  font-size: 14px;
+  transition:
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    filter 0.5s ease;
+}
+
+
+.btn-confirm {
+  border: none;
+  color: #fff;
+}
+
+.btn-confirm:hover {
+  filter: brightness(0.9);
+}
+
+
+.btn-cancel {
+  background: transparent;
+  border: 2px solid #ced4da;
+  color: #6c757d;
+}
+
+.btn-cancel:hover {
+  background: #f1f3f5;
+  border-color: #adb5bd;
+}
+</file>
+
+<file path="src/app/shared/modal/modal.html">
+<div class="modal-custom" [class.ativo]="show">
+  <div class="modal-card">
+    <div class="success-icon mb-4" [ngStyle]="{ background: color }">
+      <i class="bi" [ngClass]="icon"></i>
+    </div>
+
+    <h4 class="fw-bold mb-2">{{ title }}</h4>
+
+    <p class="text-muted mb-4">
+      {{ message }}
+      <span class="fw-semibold" [ngStyle]="{ color: color }">
+        {{ highlightText }}
+      </span>
+    </p>
+
+    <div class="d-flex gap-2">
+      <button *ngIf="cancelText" class="btn btn-outline-secondary w-100" (click)="onCancel()">
+        {{ cancelText }}
+      </button>
+
+      <button class="btn-confirm w-100" [ngStyle]="{ background: color }" (click)="onConfirm()">
+        {{ confirmText }}
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop-custom" *ngIf="show"></div>
+</file>
+
+<file path="src/app/shared/modal/modal.spec.ts">
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { Modal } from './modal';
+
+describe('Modal', () => {
+  let component: Modal;
+  let fixture: ComponentFixture<Modal>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Modal]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(Modal);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+</file>
+
+<file path="src/app/shared/modal/modal.ts">
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-modal',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './modal.html',
+  styleUrls: ['./modal.css'],
+})
+export class ModalComponent {
+  @Input() show = false;
+
+  @Input() title = '';
+  @Input() message = '';
+  @Input() highlightText = '';
+
+  @Input() icon = 'bi-info-circle-fill';
+  @Input() color = '#5ec555';
+
+  @Input() confirmText = 'OK';
+  @Input() cancelText?: string;
+
+  @Output() confirm = new EventEmitter<void>();
+  @Output() cancel = new EventEmitter<void>();
+
+  onConfirm(): void {
+    this.confirm.emit();
+  }
+
+  onCancel(): void {
+    this.cancel.emit();
+  }
+}
+</file>
+
+<file path="src/index.html">
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <title>AGRUPA</title>
+  <base href="/" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/x-icon" href="assets/Agrupa-icon.png" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+</head>
+
+<body>
+  <app-root></app-root>
+</body>
+
+</html>
+</file>
+
+<file path="src/main.ts">
+import { bootstrapApplication } from '@angular/platform-browser';
+import { appConfig } from './app/app.config';
+import { AppComponent } from './app/app';
+import { provideHttpClient } from '@angular/common/http';
+import { APP_INITIALIZER } from '@angular/core';
+import { ConfigService } from './app/services/config.service';
+
+export function initializeApp(config: ConfigService) {
+  return () => config.loadConfig();
+}
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    ...appConfig.providers,
+    provideHttpClient(),
+    {
+      provide: APP_INITIALIZER,
+      useFactory: initializeApp,
+      deps: [ConfigService],
+      multi: true
+    }
+  ]
+}).catch(err => console.error(err));
+</file>
+
+<file path="src/styles.css">
+:root {
+  --background: #ffffff;
+  --background2: #eef4fd;
+  --foreground: #111111;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --primary: #111111;
+  --muted: #6b7280;
+  --radius: 10px;
+  --verdeBase: #5ec555;
+  --azulBase: #89d9f5;
+  --azulEscuro: #045bae;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Oxygen, Ubuntu, Cantarell;
+  padding: 0;
+  background: linear-gradient(135deg, #e8f5e9, #e3f2fd);
+  color: var(--foreground);
+
+}
+
+/* layout base */
+.page {
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* textos */
+h1,
+h2 {
+  margin: 0 0 0.75rem;
+}
+
+p {
+  color: var(--muted);
+}
+
+/* inputs */
+input {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+/* botões */
+button {
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: var(--primary);
+  color: white;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* tema aluno */
+.aluno-tema input:focus {
+  outline: none;
+  border-color: var(--verdeBase);
+  box-shadow: 0 0 0 3px rgba(94, 197, 85, 0.25);
+}
+</file>
+
+<file path="start.js">
+const os = require('os');
+const { execSync } = require('child_process');
+const { spawn } = require('child_process');
+
+function getWifiIp() {
+  const interfaces = os.networkInterfaces();
+  
+  for (const name of Object.keys(interfaces)) {
+    if (name.toLowerCase().includes('wi-fi') || name.toLowerCase().includes('wlan')) {
+      for (const net of interfaces[name]) {
+        if ((net.family === 'IPv4' || net.family === 4) && !net.internal) {
+          return net.address;
+        }
+      }
+    }
+  }
+
+  return 'localhost';
+}
+
+const ip = getWifiIp();
+
+console.log(`Angular iniciado no IP: ${ip}`);
+
+const ng = spawn(
+  'npx',
+  ['ng', 'serve', '--host', ip],
+  { stdio: 'inherit', shell: true }
+);
+
+ng.on('close', code => process.exit(code));
+</file>
+
+<file path="tsconfig.app.json">
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/app",
+    "rootDir": "./src",
+    "types": []
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "src/**/*.spec.ts"
+  ]
+}
+</file>
+
+<file path="tsconfig.json">
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "preserve"
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ]
+}
+</file>
+
+<file path="tsconfig.spec.json">
+/* To learn more about Typescript configuration file: https://www.typescriptlang.org/docs/handbook/tsconfig-json.html. */
+/* To learn more about Angular compiler options: https://angular.dev/reference/configs/angular-compiler-options. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/spec",
+    "types": [
+      "vitest/globals"
+    ]
+  },
+  "include": [
+    "src/**/*.d.ts",
+    "src/**/*.spec.ts"
+  ]
+}
+</file>
+
+<file path="src/app/features/home/home.html">
+<div class="container-fluid min-vh-100 bg-ice py-1 position-relative">
+  <div class="info-link-container">
+    <a class="info-link" routerLink="/sobre" target="_blank">
+      <i class="bi bi-question-circle"></i>
+      Saiba mais
+    </a>
+  </div>
+
+  <div class="container text-center">
+    <img src="assets/Agrupa.png" alt="AGRUPA Logo" class="mb-3" style="max-width: 380px" />
+
+    <p class="text-muted mb-2 subtitle">Organize grupos de estudo de forma simples e rápida</p>
+
+    <div class="row justify-content-center g-5">
+      <div class="col-lg-6 col-md-6">
+        <div class="role-card aluno text-start">
+          <div class="icon-box aluno">
+            <i class="bi bi-person-badge"></i>
+          </div>
+
+          <h4>Acesso do Aluno</h4>
+
+          <p>Valide sua identidade e encontre sua sessão de estudos de forma rápida e prática.</p>
+
+          <a routerLink="/aluno" class="btn btn-aluno w-100 mt-4"> Acessar Sessão </a>
+        </div>
+      </div>
+
+      <div class="col-lg-6 col-md-6">
+        <div class="role-card professor text-start">
+          <div class="icon-box professor">
+            <i class="bi bi-mortarboard"></i>
+          </div>
+
+          <h4>Acesso do Professor/Tutor</h4>
+
+          <p>
+            Crie e gerencie grupos de estudo, gere QR Codes e organize seus alunos de forma
+            eficiente.
+          </p>
+
+          <a routerLink="/professor" class="btn btn-professor w-100 mt-4"> Criar nova atividade </a>
+          <a routerLink="/professor/atividades" class="btn btn-professor w-100 mt-4"> Acessar Atividades </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</file>
+
+<file path="src/app/features/professor/professor.html">
+<div class="professor-tema">
+  <app-header title="Painel do Professor" subtitle="Gerencie seus grupos de estudo" backLink="/">
+  </app-header>
+
+  <div class="container py-3">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-10 col-md-8">
+        <div class="card shadow-sm border-2">
+          <div class="card-body p-2">
+            <h3 class="fw-bold mb-3">Criar Nova Atividade</h3>
+
+            <form [formGroup]="atividadeForm" (ngSubmit)="criarSessao()">
+
+              <div class="mb-2">
+                <label class="form-label">
+                  Descrição da Atividade
+                  <span class="text-danger">*</span>
+                </label>
+
+                <input type="text" class="form-control" formControlName="descricaoAtividade"
+                  placeholder="Ex: Atividade TAT" />
+              </div>
+
+              <div class="mb-2">
+                <label class="form-label">
+                  Quantidade de Alunos na Sala
+                </label>
+
+                <input type="number" class="form-control" formControlName="quantidadeTotalAlunosSala" min="1"
+                  (change)="calcularDistribuicao()" />
+              </div>
+
+              <div class="mb-2">
+                <label class="form-label">Quantidade de Grupos</label>
+
+                <input type="number" class="form-control" formControlName="quantidadeTotalGrupos" min="1"
+                  (change)="atualizarGrupos()" />
+              </div>
+
+              <div class="calculo-card mt-3 fade-slide" *ngIf="mostrarCalculo">
+                <p class="mb-1 text-muted">
+                  {{ totalAlunos }} alunos ÷ {{ groupCount }} grupos =
+                  <strong>{{ baseAlunos }}</strong>
+                </p>
+
+                <ul class="mb-0">
+                  <li *ngFor="let qtd of distribuicao; let i = index">
+                    Grupo {{ i + 1 }}: {{ qtd }} aluno{{ qtd > 1 ? 's' : '' }}
+                  </li>
+                </ul>
+              </div>
+
+              <div class="nome-grupos mt-3" formArrayName="grupoForm">
+
+                <label class="form-label">
+                  Nomes dos Grupos
+                  <span class="text-danger">*</span>
+                </label>
+
+                <div *ngFor="let grupo of grupoForm.controls; let i = index" [formGroupName]="i">
+                  <input type="text" class="form-control mb-2" formControlName="nomeGrupo"
+                    [placeholder]="'Grupo ' + (i + 1)" />
+                </div>
+
+              </div>
+
+              <button class="btn btn-primary w-100 mt-3" type="submit" [disabled]="atividadeForm.invalid">
+                Agrupar
+              </button>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+      <div class="toast align-items-center text-bg-success border-0" [class.show]="mostrarToast" role="alert">
+
+        <div class="d-flex">
+          <div class="toast-body">
+            <strong>Atividade criada!</strong><br />
+            Redirecionando para os grupos...
+          </div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="mostrarToast = false">
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</file>
+
+<file path="src/app/features/professor/professor.spec.ts">
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { ProfessorComponent } from './professor';
+
+describe('ProfessorComponent', () => {
+  let component: ProfessorComponent;
+  let fixture: ComponentFixture<ProfessorComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ProfessorComponent]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(ProfessorComponent);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+</file>
+
+<file path="src/app/features/professor/professor.ts">
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import {
+  FormArray,
+  FormBuilder,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { Router, RouterModule } from '@angular/router';
+import { HeaderComponent } from '../../shared/header/header';
+import { ModalComponent } from '../../shared/modal/modal';
+import { AtividadeService } from '../../services/atividade.service';
+import { RegistroForm } from '../../models/registro-form';
+
+@Component({
+  selector: 'app-professor',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterModule, HeaderComponent, ReactiveFormsModule],
+  templateUrl: './professor.html',
+  styleUrls: ['./professor.css'],
+})
+export class ProfessorComponent implements OnInit {
+  atividadeForm!: FormGroup;
+
+  sessions: any[] = [];
+  mostrarToast = false;
+
+  groupCount: number = 1;
+  totalAlunos: number | null = null;
+  mostrarCalculo = false;
+  distribuicao: number[] = [];
+
+  mostrarModalExcluir = false;
+  sessionSelecionada: any = null;
+
+  constructor(
+    private fb: FormBuilder,
+    private atividadeService: AtividadeService,
+    private router: Router,
+  ) {}
+
+  ngOnInit(): void {
+    this.atividadeForm = this.fb.group({
+      descricaoAtividade: ['', Validators.required],
+      quantidadeTotalGrupos: [null, [Validators.required, Validators.min(1)]],
+      quantidadeTotalAlunosSala: [null, [Validators.required, Validators.min(1)]],
+      grupoForm: this.fb.array([]),
+    });
+
+    this.atualizarGrupos();
+  }
+
+  get grupoForm(): FormArray {
+    return this.atividadeForm.get('grupoForm') as FormArray;
+  }
+
+  atualizarGrupos(): void {
+    const quantidade = this.atividadeForm.get('quantidadeTotalGrupos')?.value || 0;
+
+    this.grupoForm.clear();
+
+    for (let i = 0; i < quantidade; i++) {
+      this.grupoForm.push(
+        this.fb.group({
+          nomeGrupo: ['', Validators.required],
+          atividade: this.atividadeForm.get('descricaoAtividade') as FormArray,
+          quantidadeMaximaAluno: [0],
+          quantidadeAlunos:[0],
+        }),
+      );
+    }
+
+    this.calcularDistribuicao();
+    this.calcularDistribuicao2();
+  }
+
+  calcularDistribuicao(): void {
+    const totalAlunos = this.atividadeForm.get('quantidadeTotalAlunosSala')?.value || 0;
+
+    const totalGrupos = this.atividadeForm.get('quantidadeTotalGrupos')?.value || 1;
+
+    const base = Math.floor(totalAlunos / totalGrupos);
+    const resto = totalAlunos % totalGrupos;
+
+    this.grupoForm.controls.forEach((grupo, index) => {
+      const quantidadeCalculada = base + (index < resto ? 1 : 0);
+
+      grupo.patchValue({
+        quantidadeAlunos: quantidadeCalculada,
+        quantidadeMaximaAluno: quantidadeCalculada,
+      });
+    });
+  }
+
+  criarSessao(): void {
+    if (this.atividadeForm.invalid) {
+      this.atividadeForm.markAllAsTouched();
+      return;
+    }
+
+    const payload: RegistroForm = {
+      descricaoAtividade: this.atividadeForm.value.descricaoAtividade,
+
+      quantidadeTotalAlunosSala: this.atividadeForm.value.quantidadeTotalAlunosSala,
+
+      grupoForm: this.grupoForm.value,
+    };
+
+    this.mostrarToast = true;
+
+    this.atividadeService.criarAtividade(payload).subscribe({
+      next: () => {
+        setTimeout(() => {
+          this.router.navigate(['professor/atividades']);
+        }, 1500);
+      },
+      error: (err) => {
+        console.error('Erro ao criar atividade', err);
+      },
+    });
+  }
+
+  get baseAlunos(): string {
+    return ((this.totalAlunos || 0) / this.groupCount).toFixed(2);
+  }
+
+  calcularDistribuicao2(): void {
+    const totalAlunos = this.atividadeForm.get('quantidadeTotalAlunosSala')?.value;
+
+    const totalGrupos = this.atividadeForm.get('quantidadeTotalGrupos')?.value || 1;
+
+    if (!totalAlunos || totalAlunos < 1) {
+      this.mostrarCalculo = false;
+      this.distribuicao = [];
+      return;
+    }
+
+    const base = Math.floor(totalAlunos / totalGrupos);
+    const sobra = totalAlunos % totalGrupos;
+
+    this.distribuicao = Array.from({ length: totalGrupos }, (_, i) =>
+      i < sobra ? base + 1 : base,
+    );
+
+    this.groupCount = totalGrupos;
+    this.totalAlunos = totalAlunos;
+    this.mostrarCalculo = true;
+  }
+}
+</file>
+
+<file path="src/app/pages/aluno/entrar-sessao/entrar-sessao.spec.ts">
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { EntrarSessaoComponent } from './entrar-sessao';
+
+describe('EntrarSessao', () => {
+  let component: EntrarSessaoComponent;
+  let fixture: ComponentFixture<EntrarSessaoComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [EntrarSessaoComponent]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(EntrarSessaoComponent);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+</file>
+
+<file path="src/app/pages/aluno/sessao-grupos/sessao-grupos.html">
+<div class="page-bg">
+  <div class="container-fluid py-4 px-4 page-content">
+    <app-header title="Painel do Aluno" subtitle="Grupos" backLink="/aluno"> </app-header>
+
+    <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+      <div>
+        <h4 class="fw-semibold mb-1 atividade-titulo">{{ nomeAtividade }}</h4>
+        <small class="text-muted atividade-subtitulo">
+          {{ grupos.length }} grupos disponíveis
+        </small>
+      </div>
+    </div>
+
+    <!-- Grupos -->
+    <div class="row g-2">
+      <div class="col-lg-4 col-md-6 px-4" *ngFor="let grupo of grupos">
+        <div class="card grupo-card h-100">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+              <div class="d-flex align-items-center gap-2">
+                <div class="grupo-icon">
+                  <i class="bi bi-people-fill"></i>
+                </div>
+
+                <h5 class="mb-0 fw-bold">
+                  {{ grupo.nomeGrupo }}
+                </h5>
+              </div>
+            </div>
+
+            <p class="text-muted mb-3">
+              {{ grupo.qtdeUsuarios }} / {{ grupo.qtdePessoas }} pessoas
+            </p>
+
+            <ul class="list-unstyled flex-grow-1 mb-3">
+              <li *ngFor="let aluno of grupo.usuarios" class="aluno-item">
+                <i class="bi bi-person"></i> {{ aluno.nomeUsuario }}
+              </li>
+
+              <li *ngIf="grupo.usuarios.length === 0" class="text-muted">Nenhum aluno ainda</li>
+            </ul>
+
+            <button
+              *ngIf="grupo.qtdeUsuarios < grupo.qtdePessoas"
+              class="btn btn-primary-action w-100 mt-auto"
+              (click)="abrirConfirmacao(grupo)"
+            >
+              Entrar no grupo
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div class="modal-custom" [class.ativo]="ModalConfirmacao">
+      <div class="modal-card text-center">
+        <i class="bi bi-question-circle-fill text-success fs-1 mb-3"></i>
+
+        <h4 class="fw-bold">Confirmar entrada?</h4>
+
+        <p class="text-muted">
+          Você deseja entrar no grupo
+          <span class="fw-semibold">{{ nomeGrupoSelecionado }}</span
+          >?
+        </p>
+
+        <div class="d-flex gap-2 justify-content-center mt-4">
+          <button class="btn btn-outline-secondary" (click)="ModalConfirmacao = false">
+            Cancelar
+          </button>
+
+          <button class="btn btn-primary-action" (click)="confirmarGrupo()">
+            Sim, entrar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de Loading -->
+    <div class="modal-custom" [class.ativo]="ModalSucesso">
+      <div class="modal-card text-center">
+        <div class="spinner-border text-success custom-spinner mb-3" role="status">
+          <span class="visually-hidden">Carregando...</span>
+        </div>
+
+        <h4 class="fw-bold">Entrando no grupo...</h4>
+
+        <p class="text-muted">
+          <span class="fw-semibold">{{ nomeGrupoSelecionado }}</span>
+        </p>
+
+        <p class="text-muted small">Aguarde enquanto atualizamos os grupos</p>
+      </div>
+    </div>
+
+    <!-- Modal de Erro -->
+    <div class="modal-custom" [class.ativo]="ModalErro">
+      <div class="modal-card text-center">
+        <div class="err-icon mb-3">
+          <i class="bi bi-x-circle-fill"></i>
+        </div>
+
+        <h4 class="fw-bold">Erro ao entrar</h4>
+
+        <p class="text-muted">Não foi possível entrar no grupo.</p>
+      </div>
+    </div>
+
+    <!-- Backdrop -->
+    <div class="modal-backdrop-custom" *ngIf="ModalConfirmacao || ModalSucesso || ModalErro"></div>
+  </div>
+</div>
+</file>
+
+<file path="src/app/pages/aluno/sessao-grupos/sessao-grupos.spec.ts">
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { SessaoGruposComponent } from './sessao-grupos';
+
+describe('SessaoGruposComponent', () => {
+  let component: SessaoGruposComponent;
+  let fixture: ComponentFixture<SessaoGruposComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [SessaoGruposComponent]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(SessaoGruposComponent);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+</file>
+
+<file path="src/app/services/atividade.service.ts">
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { RegistroForm } from '../models/registro-form';
+import { ConfigService } from './config.service';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class AtividadeService {
+
+  private baseUrl: string;
+
+  constructor(
+    private http: HttpClient,
+    private config: ConfigService
+  ) {
+    this.baseUrl = this.config.getApi('trabalho');
+  }
+
+  criarAtividade(registroForm: RegistroForm): Observable<void> {
+    return this.http.post<void>(
+      `${this.baseUrl}/cadastrar-trabalho-grupos`,
+      registroForm
+    );
+  }
+
+  alterarNomeGrupo(idGrupo: number, nomeGrupo: string): Observable<any> {
+    const nomeEncoded = encodeURIComponent(nomeGrupo);
+    const url = `${this.config.getApi('trabalho')}/editar-grupo/${idGrupo}/${nomeEncoded}`;
+    return this.http.post(url, nomeGrupo, {
+      headers: { 'Content-Type': 'text/plain' },
+      responseType: 'text' as 'json'
+    });
+  }
+
+}
+</file>
+
+</files>

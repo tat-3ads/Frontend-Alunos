@@ -1,11 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
+  AbstractControl,
   FormArray,
   FormBuilder,
   FormGroup,
   FormsModule,
   ReactiveFormsModule,
+  ValidationErrors,
+  ValidatorFn,
   Validators,
 } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -13,11 +16,19 @@ import { HeaderComponent } from '../../shared/header/header';
 import { ModalComponent } from '../../shared/modal/modal';
 import { AtividadeService } from '../../services/atividade.service';
 import { RegistroForm } from '../../models/registro-form';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-professor',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, HeaderComponent, ReactiveFormsModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterModule,
+    HeaderComponent,
+    ReactiveFormsModule,
+    ModalComponent,
+  ],
   templateUrl: './professor.html',
   styleUrls: ['./professor.css'],
 })
@@ -26,6 +37,9 @@ export class ProfessorComponent implements OnInit {
 
   sessions: any[] = [];
   mostrarToast = false;
+  mostrarModalErro = false;
+  loading = false;
+  readonly descricaoMaxLength = 100;
 
   groupCount: number = 1;
   totalAlunos: number | null = null;
@@ -42,18 +56,37 @@ export class ProfessorComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.atividadeForm = this.fb.group({
-      descricaoAtividade: ['', Validators.required],
-      quantidadeTotalGrupos: [null, [Validators.required, Validators.min(1)]],
-      quantidadeTotalAlunosSala: [null, [Validators.required, Validators.min(1)]],
-      grupoForm: this.fb.array([]),
-    });
+    this.atividadeForm = this.fb.group(
+      {
+        descricaoAtividade: [
+          '',
+          [Validators.required, Validators.maxLength(this.descricaoMaxLength)],
+        ],
+        quantidadeTotalGrupos: [null, [Validators.required, Validators.min(2)]],
+        quantidadeTotalAlunosSala: [null, [Validators.required, Validators.min(1)]],
+        grupoForm: this.fb.array([]),
+      },
+      { validators: this.validarGruposPorAlunos() },
+    );
 
     this.atualizarGrupos();
   }
 
   get grupoForm(): FormArray {
     return this.atividadeForm.get('grupoForm') as FormArray;
+  }
+
+  private validarGruposPorAlunos(): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const alunos = control.get('quantidadeTotalAlunosSala')?.value;
+      const grupos = control.get('quantidadeTotalGrupos')?.value;
+
+      if (!alunos || !grupos) {
+        return null;
+      }
+
+      return grupos > alunos ? { gruposMaiorQueAlunos: true } : null;
+    };
   }
 
   atualizarGrupos(): void {
@@ -67,7 +100,7 @@ export class ProfessorComponent implements OnInit {
           nomeGrupo: ['', Validators.required],
           atividade: this.atividadeForm.get('descricaoAtividade') as FormArray,
           quantidadeMaximaAluno: [0],
-          quantidadeAlunos:[0],
+          quantidadeAlunos: [0],
         }),
       );
     }
@@ -100,6 +133,10 @@ export class ProfessorComponent implements OnInit {
       return;
     }
 
+    this.loading = true;
+    this.mostrarToast = false;
+    this.mostrarModalErro = false;
+
     const payload: RegistroForm = {
       descricaoAtividade: this.atividadeForm.value.descricaoAtividade,
 
@@ -108,18 +145,25 @@ export class ProfessorComponent implements OnInit {
       grupoForm: this.grupoForm.value,
     };
 
-    this.mostrarToast = true;
-
-    this.atividadeService.criarAtividade(payload).subscribe({
-      next: () => {
-        setTimeout(() => {
-          this.router.navigate(['professor/atividades']);
-        }, 1500);
-      },
-      error: (err) => {
-        console.error('Erro ao criar atividade', err);
-      },
-    });
+    this.atividadeService
+      .criarAtividade(payload)
+      .pipe(
+        finalize(() => {
+          this.loading = false;
+        }),
+      )
+      .subscribe({
+        next: () => {
+          this.mostrarToast = true;
+          setTimeout(() => {
+            this.router.navigate(['professor/atividades']);
+          }, 1500);
+        },
+        error: (err) => {
+          console.error('Erro ao criar atividade', err);
+          this.mostrarModalErro = true;
+        },
+      });
   }
 
   get baseAlunos(): string {

@@ -154,13 +154,18 @@ export class AtividadeGruposComponent implements OnInit {
     this.ModalErro = false;
 
     this.grupoService.resetarTodosGrupos().subscribe({
-      next: () => {},
-      error: () => {},
+      next: () => {
+        this.grupos = [];
+        this.ModalSucesso = false;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Erro ao limpar grupos:', err);
+        this.ModalSucesso = false;
+        this.ModalErro = true;
+        this.cdr.detectChanges();
+      },
     });
-
-    setTimeout(() => {
-      window.location.reload();
-    }, 2500);
   }
 
   abrirConfirmacaoResetGrupo(idGrupo: number) {
@@ -177,15 +182,24 @@ export class AtividadeGruposComponent implements OnInit {
     this.ModalErro = false;
 
     this.grupoService.resetarGrupo(this.grupoResetId).subscribe({
-      next: () => {},
-      error: () => {},
+      next: () => {
+        const grupoAtualizado = this.grupos.find((g) => g.idGrupo === this.grupoResetId);
+        if (grupoAtualizado) {
+          grupoAtualizado.usuarios = [];
+          grupoAtualizado.qtdeUsuarios = 0;
+        }
+        this.ModalSucesso = false;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Erro ao limpar grupo:', err);
+        this.ModalSucesso = false;
+        this.ModalErro = true;
+        this.cdr.detectChanges();
+      },
     });
 
     this.grupoResetId = null;
-
-    setTimeout(() => {
-      window.location.reload();
-    }, 2500);
   }
 
   atualizarGrupos() {
