@@ -29,9 +29,14 @@ export class AtividadeGruposComponent implements OnInit {
   ModalResetTodos = false;
   ModalResetGrupo = false;
   ModalSucesso = false;
+  ModalSucessoFinal = false;
   ModalErro = false;
   ModalAtualizar = false;
   grupoResetId: number | null = null;
+  modalErroTitulo = 'Erro ao limpar';
+  modalErroMensagem = 'Não foi possível realizar a ação.';
+  modalSucessoTitulo = 'Grupos limpos';
+  modalSucessoMensagem = 'A limpeza foi concluída com sucesso.';
 
   constructor(
     private router: Router,
@@ -148,6 +153,15 @@ export class AtividadeGruposComponent implements OnInit {
   }
 
   confirmarResetTodos() {
+    if (!this.temUsuariosEmAlgumGrupo()) {
+      this.ModalResetTodos = false;
+      this.exibirErro(
+        'Nada para limpar',
+        'Não há usuários em nenhum grupo para remover.',
+      );
+      return;
+    }
+
     this.ModalResetTodos = false;
 
     this.ModalSucesso = true;
@@ -155,14 +169,20 @@ export class AtividadeGruposComponent implements OnInit {
 
     this.grupoService.resetarTodosGrupos().subscribe({
       next: () => {
-        this.grupos = [];
+        this.grupos = this.grupos.map((grupo) => ({
+          ...grupo,
+          usuarios: [],
+          qtdeUsuarios: 0,
+        }));
         this.ModalSucesso = false;
+        this.exibirSucesso('Todos os grupos foram limpos com sucesso.');
+        this.carregarGrupos();
         this.cdr.detectChanges();
       },
       error: (err) => {
         console.error('Erro ao limpar grupos:', err);
         this.ModalSucesso = false;
-        this.ModalErro = true;
+        this.exibirErro('Erro ao limpar', 'Não foi possível limpar os grupos.');
         this.cdr.detectChanges();
       },
     });
@@ -175,6 +195,17 @@ export class AtividadeGruposComponent implements OnInit {
 
   confirmarResetGrupo() {
     if (!this.grupoResetId) return;
+
+    const grupoAtual = this.grupos.find((g) => g.idGrupo === this.grupoResetId);
+    if (!grupoAtual || grupoAtual.usuarios.length === 0) {
+      this.ModalResetGrupo = false;
+      this.exibirErro(
+        'Nada para limpar',
+        'Não há usuários neste grupo para remover.',
+      );
+      this.grupoResetId = null;
+      return;
+    }
 
     this.ModalResetGrupo = false;
 
@@ -189,12 +220,14 @@ export class AtividadeGruposComponent implements OnInit {
           grupoAtualizado.qtdeUsuarios = 0;
         }
         this.ModalSucesso = false;
+        this.exibirSucesso('Grupo limpo com sucesso.');
+        this.carregarGrupos();
         this.cdr.detectChanges();
       },
       error: (err) => {
         console.error('Erro ao limpar grupo:', err);
         this.ModalSucesso = false;
-        this.ModalErro = true;
+        this.exibirErro('Erro ao limpar', 'Não foi possível limpar o grupo.');
         this.cdr.detectChanges();
       },
     });
@@ -208,5 +241,21 @@ export class AtividadeGruposComponent implements OnInit {
     setTimeout(() => {
       window.location.reload();
     }, 1500);
+  }
+
+  private temUsuariosEmAlgumGrupo(): boolean {
+    return this.grupos.some((grupo) => grupo.usuarios && grupo.usuarios.length > 0);
+  }
+
+  private exibirErro(titulo: string, mensagem: string): void {
+    this.modalErroTitulo = titulo;
+    this.modalErroMensagem = mensagem;
+    this.ModalErro = true;
+  }
+
+  private exibirSucesso(mensagem: string): void {
+    this.modalSucessoTitulo = 'Sucesso';
+    this.modalSucessoMensagem = mensagem;
+    this.ModalSucessoFinal = true;
   }
 }
