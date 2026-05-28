@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, ActivatedRoute } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HeaderComponent } from '../../../shared/header/header';
 import { RelatorioService } from '../../../services/relatorio.service';
 import { AtividadeService } from '../../../services/atividade.service';
@@ -11,7 +11,7 @@ import { GruposDTO } from '../../../models/grupos-dto';
 @Component({
   selector: 'app-atividade-grupos',
   standalone: true,
-  imports: [CommonModule, FormsModule, HeaderComponent],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, HeaderComponent],
   templateUrl: './atividade-grupos.html',
   styleUrls: ['./atividade-grupos.css'],
 })
@@ -22,10 +22,10 @@ export class AtividadeGruposComponent implements OnInit {
   grupos: GruposDTO[] = [];
   nomeAtividade: string = '';
 
-  grupoSelecionado: any = { idGrupo: null, nomeGrupo: '' };
+  // Formulário de edição validado
+  formEdicao: FormGroup;
 
   modalAberto = false;
-
   ModalResetTodos = false;
   ModalResetGrupo = false;
   ModalSucesso = false;
@@ -45,7 +45,13 @@ export class AtividadeGruposComponent implements OnInit {
     private atividadeService: AtividadeService,
     private cdr: ChangeDetectorRef,
     private grupoService: GrupoService,
-  ) {}
+    private fb: FormBuilder
+  ) {
+    this.formEdicao = this.fb.group({
+      idGrupo: [null],
+      nomeGrupo: ['', [Validators.required, Validators.minLength(1)]]
+    });
+  }
 
   ngOnInit(): void {
     this.carregarGrupos();
@@ -67,17 +73,22 @@ export class AtividadeGruposComponent implements OnInit {
   }
 
   abrirEdicao(grupo: any) {
-    this.grupoSelecionado = { ...grupo };
+    this.formEdicao.patchValue({
+      idGrupo: grupo.idGrupo,
+      nomeGrupo: grupo.descricao // Ajuste caso a propriedade seja 'descricao' ou 'nomeGrupo'
+    });
     this.modalAberto = true;
   }
 
   salvarGrupo() {
-    const id = this.grupoSelecionado.idGrupo;
-    const nome = this.grupoSelecionado.nomeGrupo;
+    if (this.formEdicao.invalid) {
+      alert('O nome do grupo é obrigatório.');
+      return;
+    }
 
-    if (!nome || nome.trim() === '') return;
+    const { idGrupo, nomeGrupo } = this.formEdicao.value;
 
-    this.atividadeService.alterarNomeGrupo(id, nome).subscribe({
+    this.atividadeService.alterarNomeGrupo(idGrupo, nomeGrupo).subscribe({
       next: () => {
         this.fecharModal();
         this.carregarGrupos();
@@ -91,6 +102,7 @@ export class AtividadeGruposComponent implements OnInit {
 
   fecharModal() {
     this.modalAberto = false;
+    this.formEdicao.reset();
   }
 
   temAlunos(): boolean {
@@ -155,35 +167,24 @@ export class AtividadeGruposComponent implements OnInit {
   confirmarResetTodos() {
     if (!this.temUsuariosEmAlgumGrupo()) {
       this.ModalResetTodos = false;
-      this.exibirErro(
-        'Nada para limpar',
-        'Não há usuários em nenhum grupo para remover.',
-      );
+      this.exibirErro('Nada para limpar', 'Não há usuários em nenhum grupo para remover.');
       return;
     }
 
     this.ModalResetTodos = false;
-
     this.ModalSucesso = true;
     this.ModalErro = false;
 
     this.grupoService.resetarTodosGrupos().subscribe({
       next: () => {
-        this.grupos = this.grupos.map((grupo) => ({
-          ...grupo,
-          usuarios: [],
-          qtdeUsuarios: 0,
-        }));
+        this.carregarGrupos();
         this.ModalSucesso = false;
         this.exibirSucesso('Todos os grupos foram limpos com sucesso.');
-        this.carregarGrupos();
-        this.cdr.detectChanges();
       },
       error: (err) => {
         console.error('Erro ao limpar grupos:', err);
         this.ModalSucesso = false;
         this.exibirErro('Erro ao limpar', 'Não foi possível limpar os grupos.');
-        this.cdr.detectChanges();
       },
     });
   }
@@ -196,39 +197,19 @@ export class AtividadeGruposComponent implements OnInit {
   confirmarResetGrupo() {
     if (!this.grupoResetId) return;
 
-    const grupoAtual = this.grupos.find((g) => g.idGrupo === this.grupoResetId);
-    if (!grupoAtual || grupoAtual.usuarios.length === 0) {
-      this.ModalResetGrupo = false;
-      this.exibirErro(
-        'Nada para limpar',
-        'Não há usuários neste grupo para remover.',
-      );
-      this.grupoResetId = null;
-      return;
-    }
-
     this.ModalResetGrupo = false;
-
     this.ModalSucesso = true;
-    this.ModalErro = false;
 
     this.grupoService.resetarGrupo(this.grupoResetId).subscribe({
       next: () => {
-        const grupoAtualizado = this.grupos.find((g) => g.idGrupo === this.grupoResetId);
-        if (grupoAtualizado) {
-          grupoAtualizado.usuarios = [];
-          grupoAtualizado.qtdeUsuarios = 0;
-        }
         this.ModalSucesso = false;
         this.exibirSucesso('Grupo limpo com sucesso.');
         this.carregarGrupos();
-        this.cdr.detectChanges();
       },
       error: (err) => {
         console.error('Erro ao limpar grupo:', err);
         this.ModalSucesso = false;
         this.exibirErro('Erro ao limpar', 'Não foi possível limpar o grupo.');
-        this.cdr.detectChanges();
       },
     });
 
@@ -237,10 +218,7 @@ export class AtividadeGruposComponent implements OnInit {
 
   atualizarGrupos() {
     this.ModalAtualizar = true;
-
-    setTimeout(() => {
-      window.location.reload();
-    }, 1500);
+    setTimeout(() => { window.location.reload(); }, 1500);
   }
 
   private temUsuariosEmAlgumGrupo(): boolean {

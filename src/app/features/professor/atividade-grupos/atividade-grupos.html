@@ -33,7 +33,6 @@
       </div>
     </div>
 
-    <!-- Grupos -->
     <div class="row g-2">
       <div class="col-lg-4 col-md-6 px-4" *ngFor="let grupo of grupos">
         <div class="card grupo-card">
@@ -76,27 +75,31 @@
       </div>
     </div>
 
-    <!-- Modal Editar -->
     <div class="modal-custom" [class.ativo]="modalAberto">
       <div class="modal-card">
         <h5 class="fw-bold mb-3">Editar Nome do Grupo</h5>
-        <div class="mb-3">
-          <label class="form-label">Novo nome</label>
-          <input
-            type="text"
-            class="form-control"
-            [(ngModel)]="grupoSelecionado.nomeGrupo"
-            (keyup.enter)="salvarGrupo()"
-          />
-        </div>
-        <div class="d-flex justify-content-end gap-2">
-          <button class="btn btn-outline-secondary" (click)="fecharModal()">Cancelar</button>
-          <button class="btn btn-primary" (click)="salvarGrupo()">Salvar Alteração</button>
-        </div>
+        
+        <form [formGroup]="formEdicao" (ngSubmit)="salvarGrupo()">
+          <div class="mb-3">
+            <label class="form-label">Novo nome</label>
+            <input
+              type="text"
+              class="form-control"
+              formControlName="nomeGrupo"
+              (keyup.enter)="salvarGrupo()"
+            />
+            <small class="text-danger" *ngIf="formEdicao.get('nomeGrupo')?.invalid && formEdicao.get('nomeGrupo')?.touched">
+              O nome é obrigatório.
+            </small>
+          </div>
+          <div class="d-flex justify-content-end gap-2">
+            <button type="button" class="btn btn-outline-secondary" (click)="fecharModal()">Cancelar</button>
+            <button type="submit" class="btn btn-primary" [disabled]="formEdicao.invalid">Salvar Alteração</button>
+          </div>
+        </form>
       </div>
     </div>
 
-    <!-- Modal Reset Todos -->
     <div class="modal-custom" [class.ativo]="ModalResetTodos">
       <div class="modal-card text-center">
         <h4 class="fw-bold">Limpar todos os grupos?</h4>
@@ -110,7 +113,6 @@
       </div>
     </div>
 
-    <!-- Modal Reset Grupo -->
     <div class="modal-custom" [class.ativo]="ModalResetGrupo">
       <div class="modal-card text-center">
         <h4 class="fw-bold">Limpar este grupo?</h4>
@@ -124,62 +126,44 @@
       </div>
     </div>
 
-    <!-- Modal de Loading -->
     <div class="modal-custom" [class.ativo]="ModalSucesso">
       <div class="modal-card text-center">
         <div class="spinner-border text-danger custom-spinner mb-3" role="status">
           <span class="visually-hidden">Carregando...</span>
         </div>
-
         <h4 class="fw-bold">Limpando grupos...</h4>
-
         <p class="text-muted">Aguarde enquanto atualizamos os dados</p>
       </div>
     </div>
 
-    <!-- Modal Erro -->
     <div class="modal-custom" [class.ativo]="ModalErro">
       <div class="modal-card text-center">
         <div class="err-icon mb-3">
           <i class="bi bi-x-circle-fill"></i>
         </div>
-
         <h4 class="fw-bold">{{ modalErroTitulo }}</h4>
-
-        <p class="text-muted">
-          {{ modalErroMensagem }}
-        </p>
-
+        <p class="text-muted">{{ modalErroMensagem }}</p>
         <button class="btn btn-outline-secondary mt-3" (click)="ModalErro = false">Fechar</button>
       </div>
     </div>
 
-    <!-- Modal Sucesso -->
     <div class="modal-custom" [class.ativo]="ModalSucessoFinal">
       <div class="modal-card text-center">
         <div class="success-icon mb-3">
           <i class="bi bi-check-circle-fill"></i>
         </div>
-
         <h4 class="fw-bold">{{ modalSucessoTitulo }}</h4>
-
-        <p class="text-muted">
-          {{ modalSucessoMensagem }}
-        </p>
-
+        <p class="text-muted">{{ modalSucessoMensagem }}</p>
         <button class="btn btn-primary mt-3" (click)="ModalSucessoFinal = false">OK</button>
       </div>
     </div>
 
-    <!-- Modal Atualizar -->
     <div class="modal-custom" [class.ativo]="ModalAtualizar">
       <div class="modal-card text-center">
         <div class="spinner-border text-primary custom-spinner mb-3" role="status">
           <span class="visually-hidden">Atualizando...</span>
         </div>
-
         <h4 class="fw-bold">Atualizando grupos...</h4>
-
         <p class="text-muted">Aguarde enquanto buscamos os dados mais recentes</p>
       </div>
     </div>
