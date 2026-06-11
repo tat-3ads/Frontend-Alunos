@@ -33,12 +33,12 @@ export class GrupoService {
     return this.http.post(`${this.api2}/mover`, dados);
   }
 
-  resetarTodosGrupos() {
-  return this.http.post(`${this.api2}/reset-posicoes`, {});
-}
+  resetarTodosGrupos(): Observable<string> {
+    return this.http.post(`${this.api2}/reset-posicoes`, {}, { responseType: 'text' });
+  }
 
-resetarGrupo(idGrupo: number) {
-  return this.http.post(`${this.api2}/${idGrupo}/reset-posicoes`, {});
-}
+  resetarGrupo(idGrupo: number): Observable<string> {
+    return this.http.post(`${this.api2}/${idGrupo}/reset-posicoes`, {}, { responseType: 'text' });
+  }
 
 }

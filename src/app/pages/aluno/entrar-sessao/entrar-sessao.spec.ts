@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { EntrarSessao } from './entrar-sessao';
+import { EntrarSessaoComponent } from './entrar-sessao';
 
 describe('EntrarSessao', () => {
-  let component: EntrarSessao;
-  let fixture: ComponentFixture<EntrarSessao>;
+  let component: EntrarSessaoComponent;
+  let fixture: ComponentFixture<EntrarSessaoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EntrarSessao]
+      imports: [EntrarSessaoComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(EntrarSessao);
+    fixture = TestBed.createComponent(EntrarSessaoComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

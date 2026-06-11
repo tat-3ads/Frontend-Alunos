@@ -10,31 +10,109 @@
             <h3 class="fw-bold mb-3">Criar Nova Atividade</h3>
 
             <form [formGroup]="atividadeForm" (ngSubmit)="criarSessao()">
-
               <div class="mb-2">
                 <label class="form-label">
                   Descrição da Atividade
                   <span class="text-danger">*</span>
                 </label>
 
-                <input type="text" class="form-control" formControlName="descricaoAtividade"
-                  placeholder="Ex: Atividade TAT" />
+                <input
+                  type="text"
+                  class="form-control"
+                  formControlName="descricaoAtividade"
+                  placeholder="Ex: Atividade TAT"
+                  [attr.maxlength]="descricaoMaxLength"
+                />
+
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    atividadeForm.get('descricaoAtividade')?.touched &&
+                    atividadeForm.get('descricaoAtividade')?.hasError('required')
+                  "
+                >
+                  A descrição da atividade é obrigatória.
+                </small>
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    atividadeForm.get('descricaoAtividade')?.touched &&
+                    atividadeForm.get('descricaoAtividade')?.hasError('maxlength')
+                  "
+                >
+                  Máximo de {{ descricaoMaxLength }} caracteres.
+                </small>
               </div>
 
               <div class="mb-2">
-                <label class="form-label">
-                  Quantidade de Alunos na Sala
-                </label>
+                <label class="form-label"> Quantidade de Alunos na Sala </label>
 
-                <input type="number" class="form-control" formControlName="quantidadeTotalAlunosSala" min="1"
-                  (change)="calcularDistribuicao()" />
+                <input
+                  type="number"
+                  class="form-control"
+                  formControlName="quantidadeTotalAlunosSala"
+                  min="1"
+                  (change)="calcularDistribuicao()"
+                />
+
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    atividadeForm.get('quantidadeTotalAlunosSala')?.touched &&
+                    atividadeForm.get('quantidadeTotalAlunosSala')?.hasError('required')
+                  "
+                >
+                  Informe a quantidade de alunos.
+                </small>
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    atividadeForm.get('quantidadeTotalAlunosSala')?.touched &&
+                    atividadeForm.get('quantidadeTotalAlunosSala')?.hasError('min')
+                  "
+                >
+                  A quantidade mínima é 1.
+                </small>
               </div>
 
               <div class="mb-2">
                 <label class="form-label">Quantidade de Grupos</label>
 
-                <input type="number" class="form-control" formControlName="quantidadeTotalGrupos" min="1"
-                  (change)="atualizarGrupos()" />
+                <input
+                  type="number"
+                  class="form-control"
+                  formControlName="quantidadeTotalGrupos"
+                  min="2"
+                  (change)="atualizarGrupos()"
+                />
+
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    atividadeForm.get('quantidadeTotalGrupos')?.touched &&
+                    atividadeForm.get('quantidadeTotalGrupos')?.hasError('required')
+                  "
+                >
+                  Informe a quantidade de grupos.
+                </small>
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    atividadeForm.get('quantidadeTotalGrupos')?.touched &&
+                    atividadeForm.get('quantidadeTotalGrupos')?.hasError('min')
+                  "
+                >
+                  A quantidade mínima é 2.
+                </small>
+                <small
+                  class="text-danger"
+                  *ngIf="
+                    atividadeForm.get('quantidadeTotalGrupos')?.touched &&
+                    atividadeForm.hasError('gruposMaiorQueAlunos')
+                  "
+                >
+                  A quantidade de grupos não pode ser maior que a quantidade de alunos.
+                </small>
               </div>
 
               <div class="calculo-card mt-3 fade-slide" *ngIf="mostrarCalculo">
@@ -51,23 +129,34 @@
               </div>
 
               <div class="nome-grupos mt-3" formArrayName="grupoForm">
-
                 <label class="form-label">
                   Nomes dos Grupos
                   <span class="text-danger">*</span>
                 </label>
 
                 <div *ngFor="let grupo of grupoForm.controls; let i = index" [formGroupName]="i">
-                  <input type="text" class="form-control mb-2" formControlName="nomeGrupo"
-                    [placeholder]="'Grupo ' + (i + 1)" />
+                  <input
+                    type="text"
+                    class="form-control mb-2"
+                    formControlName="nomeGrupo"
+                    [placeholder]="'Grupo ' + (i + 1)"
+                  />
                 </div>
-
               </div>
 
-              <button class="btn btn-primary w-100 mt-3" type="submit" [disabled]="atividadeForm.invalid">
-                Agrupar
+              <button
+                class="btn btn-primary w-100 mt-3"
+                type="submit"
+                [disabled]="loading || atividadeForm.invalid"
+              >
+                <span
+                  *ngIf="loading"
+                  class="spinner-border spinner-border-sm me-2"
+                  role="status"
+                  aria-hidden="true"
+                ></span>
+                {{ loading ? 'Criando...' : 'Agrupar' }}
               </button>
-
             </form>
           </div>
         </div>
@@ -76,19 +165,34 @@
 
     <!-- Toast -->
     <div class="toast-container position-fixed top-0 end-0 p-3">
-      <div class="toast align-items-center text-bg-success border-0" [class.show]="mostrarToast" role="alert">
-
+      <div
+        class="toast align-items-center text-bg-success border-0"
+        [class.show]="mostrarToast"
+        role="alert"
+      >
         <div class="d-flex">
           <div class="toast-body">
             <strong>Atividade criada!</strong><br />
             Redirecionando para os grupos...
           </div>
-
-          <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="mostrarToast = false">
-          </button>
+          <button
+            type="button"
+            class="btn-close btn-close-white me-2 m-auto"
+            (click)="mostrarToast = false"
+          ></button>
         </div>
       </div>
     </div>
 
+    <app-modal
+      [show]="mostrarModalErro"
+      title="Erro ao criar atividade"
+      message="Não foi possível concluir a criação da atividade."
+      highlightText="Tente novamente."
+      icon="bi-x-circle-fill"
+      color="#dc3545"
+      confirmText="OK"
+      (confirm)="mostrarModalErro = false"
+    ></app-modal>
   </div>
 </div>

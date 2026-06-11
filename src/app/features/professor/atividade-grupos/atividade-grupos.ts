@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, ActivatedRoute } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HeaderComponent } from '../../../shared/header/header';
 import { RelatorioService } from '../../../services/relatorio.service';
 import { AtividadeService } from '../../../services/atividade.service';
@@ -11,7 +11,7 @@ import { GruposDTO } from '../../../models/grupos-dto';
 @Component({
   selector: 'app-atividade-grupos',
   standalone: true,
-  imports: [CommonModule, FormsModule, HeaderComponent],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, HeaderComponent],
   templateUrl: './atividade-grupos.html',
   styleUrls: ['./atividade-grupos.css'],
 })
@@ -22,16 +22,21 @@ export class AtividadeGruposComponent implements OnInit {
   grupos: GruposDTO[] = [];
   nomeAtividade: string = '';
 
-  grupoSelecionado: any = { idGrupo: null, nomeGrupo: '' };
+  // Formulário de edição validado
+  formEdicao: FormGroup;
 
   modalAberto = false;
-
   ModalResetTodos = false;
   ModalResetGrupo = false;
   ModalSucesso = false;
+  ModalSucessoFinal = false;
   ModalErro = false;
   ModalAtualizar = false;
   grupoResetId: number | null = null;
+  modalErroTitulo = 'Erro ao limpar';
+  modalErroMensagem = 'Não foi possível realizar a ação.';
+  modalSucessoTitulo = 'Grupos limpos';
+  modalSucessoMensagem = 'A limpeza foi concluída com sucesso.';
 
   constructor(
     private router: Router,
@@ -40,7 +45,13 @@ export class AtividadeGruposComponent implements OnInit {
     private atividadeService: AtividadeService,
     private cdr: ChangeDetectorRef,
     private grupoService: GrupoService,
-  ) {}
+    private fb: FormBuilder
+  ) {
+    this.formEdicao = this.fb.group({
+      idGrupo: [null],
+      nomeGrupo: ['', [Validators.required, Validators.minLength(1)]]
+    });
+  }
 
   ngOnInit(): void {
     this.carregarGrupos();
@@ -62,17 +73,22 @@ export class AtividadeGruposComponent implements OnInit {
   }
 
   abrirEdicao(grupo: any) {
-    this.grupoSelecionado = { ...grupo };
+    this.formEdicao.patchValue({
+      idGrupo: grupo.idGrupo,
+      nomeGrupo: grupo.descricao // Ajuste caso a propriedade seja 'descricao' ou 'nomeGrupo'
+    });
     this.modalAberto = true;
   }
 
   salvarGrupo() {
-    const id = this.grupoSelecionado.idGrupo;
-    const nome = this.grupoSelecionado.nomeGrupo;
+    if (this.formEdicao.invalid) {
+      alert('O nome do grupo é obrigatório.');
+      return;
+    }
 
-    if (!nome || nome.trim() === '') return;
+    const { idGrupo, nomeGrupo } = this.formEdicao.value;
 
-    this.atividadeService.alterarNomeGrupo(id, nome).subscribe({
+    this.atividadeService.alterarNomeGrupo(idGrupo, nomeGrupo).subscribe({
       next: () => {
         this.fecharModal();
         this.carregarGrupos();
@@ -86,6 +102,7 @@ export class AtividadeGruposComponent implements OnInit {
 
   fecharModal() {
     this.modalAberto = false;
+    this.formEdicao.reset();
   }
 
   temAlunos(): boolean {
@@ -148,19 +165,28 @@ export class AtividadeGruposComponent implements OnInit {
   }
 
   confirmarResetTodos() {
-    this.ModalResetTodos = false;
+    if (!this.temUsuariosEmAlgumGrupo()) {
+      this.ModalResetTodos = false;
+      this.exibirErro('Nada para limpar', 'Não há usuários em nenhum grupo para remover.');
+      return;
+    }
 
+    this.ModalResetTodos = false;
     this.ModalSucesso = true;
     this.ModalErro = false;
 
     this.grupoService.resetarTodosGrupos().subscribe({
-      next: () => {},
-      error: () => {},
+      next: () => {
+        this.carregarGrupos();
+        this.ModalSucesso = false;
+        this.exibirSucesso('Todos os grupos foram limpos com sucesso.');
+      },
+      error: (err) => {
+        console.error('Erro ao limpar grupos:', err);
+        this.ModalSucesso = false;
+        this.exibirErro('Erro ao limpar', 'Não foi possível limpar os grupos.');
+      },
     });
-
-    setTimeout(() => {
-      window.location.reload();
-    }, 2500);
   }
 
   abrirConfirmacaoResetGrupo(idGrupo: number) {
@@ -172,27 +198,42 @@ export class AtividadeGruposComponent implements OnInit {
     if (!this.grupoResetId) return;
 
     this.ModalResetGrupo = false;
-
     this.ModalSucesso = true;
-    this.ModalErro = false;
 
     this.grupoService.resetarGrupo(this.grupoResetId).subscribe({
-      next: () => {},
-      error: () => {},
+      next: () => {
+        this.ModalSucesso = false;
+        this.exibirSucesso('Grupo limpo com sucesso.');
+        this.carregarGrupos();
+      },
+      error: (err) => {
+        console.error('Erro ao limpar grupo:', err);
+        this.ModalSucesso = false;
+        this.exibirErro('Erro ao limpar', 'Não foi possível limpar o grupo.');
+      },
     });
 
     this.grupoResetId = null;
-
-    setTimeout(() => {
-      window.location.reload();
-    }, 2500);
   }
 
   atualizarGrupos() {
     this.ModalAtualizar = true;
+    setTimeout(() => { window.location.reload(); }, 1500);
+  }
 
-    setTimeout(() => {
-      window.location.reload();
-    }, 1500);
+  private temUsuariosEmAlgumGrupo(): boolean {
+    return this.grupos.some((grupo) => grupo.usuarios && grupo.usuarios.length > 0);
+  }
+
+  private exibirErro(titulo: string, mensagem: string): void {
+    this.modalErroTitulo = titulo;
+    this.modalErroMensagem = mensagem;
+    this.ModalErro = true;
+  }
+
+  private exibirSucesso(mensagem: string): void {
+    this.modalSucessoTitulo = 'Sucesso';
+    this.modalSucessoMensagem = mensagem;
+    this.ModalSucessoFinal = true;
   }
 }

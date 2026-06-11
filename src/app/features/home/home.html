@@ -1,5 +1,4 @@
 <div class="container-fluid min-vh-100 bg-ice py-1 position-relative">
-
   <div class="info-link-container">
     <a class="info-link" routerLink="/sobre" target="_blank">
       <i class="bi bi-question-circle"></i>
@@ -10,13 +9,22 @@
   <div class="container text-center">
     <img src="assets/Agrupa.png" alt="AGRUPA Logo" class="mb-3" style="max-width: 380px" />
 
-    <p class="text-muted mb-2 subtitle">
-      Organize grupos de estudo de forma simples e rápida
-    </p>
-
+    <p class="text-muted mb-2 subtitle">Organize grupos de estudo de forma simples e rápida</p>
 
     <div class="row justify-content-center g-5">
+      <div class="col-lg-6 col-md-6">
+        <div class="role-card aluno text-start">
+          <div class="icon-box aluno">
+            <i class="bi bi-person-badge"></i>
+          </div>
 
+          <h4>Acesso do Aluno</h4>
+
+          <p>Valide sua identidade e encontre sua sessão de estudos de forma rápida e prática.</p>
+
+          <a routerLink="/aluno" class="btn btn-aluno w-100 mt-4"> Acessar Sessão </a>
+        </div>
+      </div>
 
       <div class="col-lg-6 col-md-6">
         <div class="role-card professor text-start">
@@ -27,16 +35,14 @@
           <h4>Acesso do Professor/Tutor</h4>
 
           <p>
-            Crie e gerencie grupos de estudo, gere QR Codes e organize seus alunos de forma eficiente.
+            Crie e gerencie grupos de estudo, gere QR Codes e organize seus alunos de forma
+            eficiente.
           </p>
 
-          <a routerLink="/professor" class="btn btn-professor w-100 mt-4">
-            Acessar Painel
-          </a>
+          <a routerLink="/professor" class="btn btn-professor w-100 mt-4"> Criar nova atividade </a>
+          <a routerLink="/professor/atividades" class="btn btn-professor w-100 mt-4"> Acessar Atividades </a>
         </div>
       </div>
-
-
     </div>
   </div>
 </div>
